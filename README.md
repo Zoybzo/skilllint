@@ -40,11 +40,11 @@ sandbox or a proof of safety; see [Limitations](#limitations).
 ## Install and quick start
 
 ```sh
-# Once published to npm:
-npx skilllint scan .
-npx skilllint scan examples/risky-skills --json
+# Run straight from GitHub (no install, works today):
+npx github:Zoybzo/skilllint scan .
+npx github:Zoybzo/skilllint scan examples/risky-skills --json
 
-# From a checkout of this repository (works today without publishing):
+# From a checkout of this repository:
 node bin/skilllint.js scan .
 node bin/skilllint.js scan examples/clean-skills
 node bin/skilllint.js scan examples/risky-skills --json
@@ -367,11 +367,9 @@ A generated static leaderboard lives in `docs/`:
   of scanned skill files, plus a `skipped` list for repos that could not be
   fetched.
 
-Published URL (once GitHub Pages is enabled for this repository with
-"GitHub Actions" as the source): **https://zoybzo.github.io/skilllint/**.
-Enabling Pages is a repository setting and is not done by the code or the
-workflow; `.github/workflows/pages.yml` only uploads `docs/` and deploys it on
-pushes to `main` (and manual dispatch).
+Published at **https://zoybzo.github.io/skilllint/** (GitHub Pages, "GitHub
+Actions" as the source). `.github/workflows/pages.yml` uploads `docs/` and
+deploys it on pushes to `main` and manual dispatch.
 
 Regenerate locally:
 
@@ -439,8 +437,8 @@ npm run leaderboard
   SKILL.md frontmatter checks.
 - Leaderboard scans rely on the repository's default branch and GitHub API
   rate limits; skipped entries are recorded in `data.json`.
-- `npx skilllint` requires the package to be published to npm or linked
-  locally; until then use `node bin/skilllint.js` from a checkout.
+- `npx github:Zoybzo/skilllint` works right away; bare `npx skilllint` requires
+  the package to be published to npm first.
 - GitHub Pages must be enabled manually in repository settings before the
   published leaderboard URL works.
 
