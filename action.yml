@@ -1,0 +1,75 @@
+name: skilllint
+description: Security and quality lint for Agent Skills (SKILL.md / AGENTS.md)
+inputs:
+  path:
+    description: File or directory to scan
+    required: false
+    default: '.'
+  fail-on:
+    description: Minimum severity that fails the run (critical, high, medium, low, info, none)
+    required: false
+    default: 'high'
+  min-score:
+    description: Optional minimum score (0-100); fail when any file scores below it
+    required: false
+    default: ''
+  json:
+    description: Print the JSON report instead of text
+    required: false
+    default: 'false'
+  ignore-rules:
+    description: Comma-separated rule IDs to ignore (for example PI-003,Q-010)
+    required: false
+    default: ''
+outputs:
+  score:
+    description: Average score across scanned files (0-100)
+    value: ${{ steps.scan.outputs.score }}
+  passed:
+    description: "'true' when the scan passed, otherwise 'false'"
+    value: ${{ steps.scan.outputs.passed }}
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_JSON: ${{ inputs.json }}
+        INPUT_IGNORE_RULES: ${{ inputs.ignore-rules }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: |
+        set +e
+        report="$(mktemp "${RUNNER_TEMP:-/tmp}/skilllint-report.XXXXXX")"
+        errfile="$(mktemp "${RUNNER_TEMP:-/tmp}/skilllint-stderr.XXXXXX")"
+
+        args=(scan "$INPUT_PATH" --fail-on "$INPUT_FAIL_ON")
+        if [ -n "$INPUT_MIN_SCORE" ]; then
+          args+=(--min-score "$INPUT_MIN_SCORE")
+        fi
+        if [ -n "$INPUT_IGNORE_RULES" ]; then
+          args+=(--ignore-rule "$INPUT_IGNORE_RULES")
+        fi
+
+        node "$ACTION_DIR/bin/skilllint.js" "${args[@]}" --json > "$report" 2> "$errfile"
+        status=$?
+        cat "$errfile" >&2
+
+        score="0"
+        passed="false"
+        if [ -s "$report" ]; then
+          score="$(node -e 'const fs=require("fs");const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(String(r.summary.score));' "$report" 2>/dev/null)"
+          passed="$(node -e 'const fs=require("fs");const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(r.summary.passed ? "true" : "false");' "$report" 2>/dev/null)"
+          if [ "$INPUT_JSON" = "true" ]; then
+            cat "$report"
+          else
+            node "$ACTION_DIR/bin/skilllint.js" "${args[@]}" || true
+          fi
+        fi
+
+        echo "score=${score:-0}" >> "$GITHUB_OUTPUT"
+        echo "passed=${passed:-false}" >> "$GITHUB_OUTPUT"
+        rm -f "$report" "$errfile"
+        exit "$status"

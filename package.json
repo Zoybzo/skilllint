@@ -1,0 +1,40 @@
+{
+  "name": "skilllint",
+  "version": "0.1.0",
+  "description": "Security and quality linter for Agent Skills (SKILL.md / AGENTS.md).",
+  "type": "module",
+  "bin": {
+    "skilllint": "./bin/skilllint.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "leaderboard": "node scripts/build-leaderboard.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "agent-skills",
+    "skill",
+    "linter",
+    "security",
+    "prompt-injection",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zoybzo/skilllint.git"
+  },
+  "homepage": "https://github.com/Zoybzo/skilllint#readme",
+  "bugs": {
+    "url": "https://github.com/Zoybzo/skilllint/issues"
+  }
+}

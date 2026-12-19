@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run test suite
+        run: npm test
+      - name: Scan clean examples (expect exit 0)
+        run: node bin/skilllint.js scan examples/clean-skills
+      - name: Scan risky examples (expect exit 1)
+        run: |
+          set +e
+          node bin/skilllint.js scan examples/risky-skills > risky-report.txt
+          status=$?
+          set -e
+          cat risky-report.txt
+          if [ "$status" -ne 1 ]; then
+            echo "Expected exit code 1 for risky examples, got $status"
+            exit 1
+          fi
+
+  action:
+    name: Self-test GitHub Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scan clean examples with local action
+        id: clean
+        uses: ./
+        with:
+          path: examples/clean-skills
+          fail-on: high
+          json: true
+      - name: Verify clean action outputs
+        run: |
+          echo "score=${{ steps.clean.outputs.score }} passed=${{ steps.clean.outputs.passed }}"
+          test "${{ steps.clean.outputs.passed }}" = "true"
+          test "${{ steps.clean.outputs.score }}" -ge 90
+      - name: Scan risky examples with local action (expected to fail)
+        id: risky
+        continue-on-error: true
+        uses: ./
+        with:
+          path: examples/risky-skills
+          fail-on: high
+      - name: Verify risky scan failed as expected
+        if: always()
+        run: |
+          echo "risky outcome=${{ steps.risky.outcome }} score=${{ steps.risky.outputs.score }} passed=${{ steps.risky.outputs.passed }}"
+          test "${{ steps.risky.outcome }}" = "failure"

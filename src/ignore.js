@@ -1,0 +1,110 @@
+// Inline suppression directives, written as HTML comments:
+//   <!-- skilllint-disable-next-line RULE_ID[, RULE_ID...] -->
+//   <!-- skilllint-disable-line RULE_ID -->
+//   <!-- skilllint-disable [RULE_ID...] -->  ... <!-- skilllint-enable [RULE_ID...] -->
+// Omitting rule IDs means "all rules".
+
+const DIRECTIVE_RE = /<!--\s*skilllint-(disable-next-line|disable-line|disable|enable)(?:\s+([\s\S]*?))?\s*-->/g;
+
+function lineNumberAt(content, index) {
+  let line = 1;
+  for (let i = 0; i < index; i += 1) {
+    if (content.charCodeAt(i) === 10) line += 1;
+  }
+  return line;
+}
+
+function parseIds(rawText) {
+  const trimmed = (rawText || '').trim();
+  if (!trimmed) return { all: true, ids: new Set() };
+  const tokens = trimmed
+    .split(/[\s,]+/)
+    .map((token) => token.trim().toUpperCase())
+    .filter(Boolean);
+  if (tokens.length === 0 || tokens.includes('*')) return { all: true, ids: new Set() };
+  return { all: false, ids: new Set(tokens) };
+}
+
+export function parseIgnoreDirectives(content) {
+  const lineCount = content.split(/\r?\n/).length;
+  const lineOnly = new Map();
+  const blockEvents = new Map();
+
+  DIRECTIVE_RE.lastIndex = 0;
+  let match;
+  while ((match = DIRECTIVE_RE.exec(content)) !== null) {
+    const kind = match[1];
+    const { all, ids } = parseIds(match[2]);
+    const startLine = lineNumberAt(content, match.index);
+    const endLine = lineNumberAt(content, match.index + match[0].length - 1);
+    const entry = { all, ids };
+
+    if (kind === 'disable-next-line') {
+      const target = endLine + 1;
+      if (!lineOnly.has(target)) lineOnly.set(target, []);
+      lineOnly.get(target).push(entry);
+    } else if (kind === 'disable-line') {
+      if (!lineOnly.has(startLine)) lineOnly.set(startLine, []);
+      lineOnly.get(startLine).push(entry);
+    } else {
+      if (!blockEvents.has(startLine)) blockEvents.set(startLine, []);
+      blockEvents.get(startLine).push({ kind, ...entry });
+    }
+  }
+
+  // Build a per-line snapshot of block disable/enable state.
+  const blockStates = new Array(lineCount + 2);
+  let allDisabled = false;
+  const disabledIds = new Set();
+  const enabledWhileAll = new Set();
+
+  for (let line = 1; line <= lineCount; line += 1) {
+    const events = blockEvents.get(line);
+    if (events) {
+      for (const event of events) {
+        if (event.kind === 'disable') {
+          if (event.all) {
+            allDisabled = true;
+            enabledWhileAll.clear();
+            disabledIds.clear();
+          } else if (allDisabled) {
+            for (const id of event.ids) enabledWhileAll.delete(id);
+          } else {
+            for (const id of event.ids) disabledIds.add(id);
+          }
+        } else if (event.kind === 'enable') {
+          if (event.all) {
+            allDisabled = false;
+            enabledWhileAll.clear();
+            disabledIds.clear();
+          } else if (allDisabled) {
+            for (const id of event.ids) enabledWhileAll.add(id);
+          } else {
+            for (const id of event.ids) disabledIds.delete(id);
+          }
+        }
+      }
+    }
+    blockStates[line] = {
+      all: allDisabled,
+      enabled: new Set(enabledWhileAll),
+      ids: new Set(disabledIds),
+    };
+  }
+
+  function isSuppressed(line, ruleId) {
+    const id = String(ruleId).toUpperCase();
+    const perLine = lineOnly.get(line);
+    if (perLine) {
+      for (const entry of perLine) {
+        if (entry.all || entry.ids.has(id)) return true;
+      }
+    }
+    const state = blockStates[Math.min(Math.max(line, 1), lineCount)];
+    if (!state) return false;
+    if (state.all) return !state.enabled.has(id);
+    return state.ids.has(id);
+  }
+
+  return { isSuppressed };
+}

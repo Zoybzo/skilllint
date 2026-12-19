@@ -1,0 +1,12 @@
+[
+  { "repo": "anthropics/skills" },
+  { "repo": "obra/superpowers" },
+  { "repo": "addyosmani/agent-skills" },
+  { "repo": "remotion-dev/skills" },
+  { "repo": "apify/agent-skills" },
+  { "repo": "tmchow/agent-skills" },
+  { "repo": "alexex1993/mcu-skills" },
+  { "repo": "ZeeMaicee/project-blueprint" },
+  { "repo": "Lethe044/agentskill-kit" },
+  { "repo": "attaxr/skill-studio" }
+]
