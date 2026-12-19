@@ -53,6 +53,32 @@ node bin/skilllint.js scan examples/risky-skills --json
 `npm link` or `npm install -g .` also exposes the `skilllint` binary from a
 checkout.
 
+## Use as an Agent Skill
+
+skilllint also ships as a standard Agent Skill in
+[`skills/skilllint/SKILL.md`](skills/skilllint/SKILL.md), so an agent can
+discover and invoke it when you ask to audit or score a skill:
+
+```sh
+# Install the skill into your project (available once the branch is on main)
+npx skills add Zoybzo/skilllint
+
+# Before this branch is merged, pin the branch explicitly
+npx skills add 'Zoybzo/skilllint#Zoybzo/skilllint-studio'
+```
+
+The skills CLI can install non-interactively into the current project with
+`-p -a claude-code -s skilllint --copy -y`. The skill points the agent at
+`npx github:Zoybzo/skilllint scan <path>` and documents the JSON output,
+scoring, common rule IDs, inline suppressions, the GitHub Action, and
+limitations. A typical prompt is: "Use skilllint to audit `skills/` and fix
+any high-severity findings."
+
+Marketplace and distribution status (skills.sh, ClawHub, Tencent SkillHub,
+Qianwen Skill Marketplace, Claude plugin directory, awesome lists) is tracked
+in [`docs/distribution.md`](docs/distribution.md), including the steps that
+require the repository owner's account login or real-name verification.
+
 The repository includes runnable examples:
 
 - `examples/clean-skills/` — two clean skills that score 100/100 (grade A) and
@@ -439,8 +465,9 @@ npm run leaderboard
   rate limits; skipped entries are recorded in `data.json`.
 - `npx github:Zoybzo/skilllint` works right away; bare `npx skilllint` requires
   the package to be published to npm first.
-- GitHub Pages must be enabled manually in repository settings before the
-  published leaderboard URL works.
+- The leaderboard is published at <https://zoybzo.github.io/skilllint/> via
+  GitHub Actions Pages deployment; in a fork, enable Pages with "GitHub
+  Actions" as the source and run the workflow once.
 
 ## Roadmap
 
