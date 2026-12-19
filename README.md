@@ -79,6 +79,17 @@ Qianwen Skill Marketplace, Claude plugin directory, awesome lists) is tracked
 in [`docs/distribution.md`](docs/distribution.md), including the steps that
 require the repository owner's account login or real-name verification.
 
+- **skills.sh:** indexed from install telemetry; install is validated on the
+  feature branch (`Zoybzo/skilllint#Zoybzo/skilllint-studio`) and the listing
+  appears automatically after merge to `main` and a fresh
+  `npx skills add Zoybzo/skilllint`.
+- **ClawHub:** publish dry-run passes (`skilllint`, v1.0.0); publishing is
+  waiting for the owner to run `npx clawhub login`.
+- **Tencent SkillHub / Qianwen:** require owner login and real-name
+  verification before upload; copy blocks and steps are in the distribution
+  guide.
+- **Leaderboard:** <https://zoybzo.github.io/skilllint/>.
+
 The repository includes runnable examples:
 
 - `examples/clean-skills/` — two clean skills that score 100/100 (grade A) and
