@@ -1,0 +1,158 @@
+{
+  "tool": "skilllint",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-19",
+  "repos": [
+    {
+      "repo": "alexex1993/mcu-skills",
+      "url": "https://github.com/alexex1993/mcu-skills",
+      "score": 99,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 3,
+        "low": 5,
+        "info": 2
+      },
+      "skillFiles": 22,
+      "totalFindings": 10
+    },
+    {
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "score": 98,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 2,
+        "info": 2
+      },
+      "skillFiles": 16,
+      "totalFindings": 5
+    },
+    {
+      "repo": "Lethe044/agentskill-kit",
+      "url": "https://github.com/Lethe044/agentskill-kit",
+      "score": 96,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 7,
+        "medium": 1,
+        "low": 0,
+        "info": 1
+      },
+      "skillFiles": 28,
+      "totalFindings": 9
+    },
+    {
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "score": 94,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 6,
+        "medium": 4,
+        "low": 4,
+        "info": 17
+      },
+      "skillFiles": 20,
+      "totalFindings": 31
+    },
+    {
+      "repo": "attaxr/skill-studio",
+      "url": "https://github.com/attaxr/skill-studio",
+      "score": 94,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 8,
+        "medium": 0,
+        "low": 25,
+        "info": 12
+      },
+      "skillFiles": 35,
+      "totalFindings": 45
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "url": "https://github.com/remotion-dev/skills",
+      "score": 93,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 2,
+        "medium": 0,
+        "low": 13,
+        "info": 31
+      },
+      "skillFiles": 14,
+      "totalFindings": 46
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "score": 91,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 14,
+        "medium": 1,
+        "low": 0,
+        "info": 10
+      },
+      "skillFiles": 27,
+      "totalFindings": 25
+    },
+    {
+      "repo": "apify/agent-skills",
+      "url": "https://github.com/apify/agent-skills",
+      "score": 84,
+      "grade": "B",
+      "counts": {
+        "critical": 1,
+        "high": 6,
+        "medium": 1,
+        "low": 2,
+        "info": 22
+      },
+      "skillFiles": 9,
+      "totalFindings": 32
+    },
+    {
+      "repo": "tmchow/agent-skills",
+      "url": "https://github.com/tmchow/agent-skills",
+      "score": 78,
+      "grade": "B",
+      "counts": {
+        "critical": 0,
+        "high": 6,
+        "medium": 0,
+        "low": 1,
+        "info": 8
+      },
+      "skillFiles": 5,
+      "totalFindings": 15
+    },
+    {
+      "repo": "ZeeMaicee/project-blueprint",
+      "url": "https://github.com/ZeeMaicee/project-blueprint",
+      "score": 60,
+      "grade": "C",
+      "counts": {
+        "critical": 0,
+        "high": 4,
+        "medium": 1,
+        "low": 10,
+        "info": 0
+      },
+      "skillFiles": 2,
+      "totalFindings": 15
+    }
+  ],
+  "skipped": []
+}

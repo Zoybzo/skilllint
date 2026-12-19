@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>skilllint Leaderboard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #1c2430;
+      --muted: #5b6675;
+      --border: #d9dee5;
+      --accent: #0b63ce;
+      --good: #157347;
+      --warn: #9a6700;
+      --bad: #b42318;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12161c;
+        --panel: #1a2029;
+        --text: #e8edf3;
+        --muted: #9aa7b5;
+        --border: #2d3744;
+        --accent: #6aa9ff;
+        --good: #4cc38a;
+        --warn: #e3b341;
+        --bad: #ff7b72;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 3rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 1080px; margin: 0 auto; }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.9rem; letter-spacing: -0.02em; }
+    header p { margin: 0.25rem 0; color: var(--muted); }
+    .meta { font-size: 0.9rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1.25rem;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+    .controls input {
+      width: min(340px, 100%);
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+    .controls .hint { color: var(--muted); font-size: 0.85rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); user-select: none; }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover, th.sortable:focus-visible { color: var(--text); }
+    th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 0.7em; }
+    th[aria-sort="descending"]::after { content: " \25BC"; font-size: 0.7em; }
+    td.num, th.num { text-align: right; }
+    td.rank { color: var(--muted); }
+    td.repo a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    td.repo a:hover { text-decoration: underline; }
+    td.score { font-weight: 700; }
+    td.high { font-weight: 600; }
+    .grade { display: inline-block; min-width: 1.7em; text-align: center; padding: 0.05rem 0.35rem; border-radius: 999px; font-weight: 700; font-size: 0.85em; border: 1px solid currentColor; }
+    .grade-A, .grade-B { color: var(--good); }
+    .grade-C { color: var(--warn); }
+    .grade-D, .grade-F { color: var(--bad); }
+    .empty { padding: 1rem 0.25rem; color: var(--muted); }
+    .skipped { margin-top: 1.25rem; font-size: 0.9rem; color: var(--muted); }
+    .skipped h2 { font-size: 1rem; color: var(--text); margin: 0 0 0.4rem; }
+    .skipped ul { margin: 0; padding-left: 1.2rem; }
+    footer { margin-top: 1.5rem; color: var(--muted); font-size: 0.85rem; }
+    footer a { color: var(--accent); }
+    .badge { display: inline-block; padding: 0.1rem 0.5rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.8rem; margin-left: 0.35rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>skilllint Leaderboard</h1>
+      <p>Real public repositories of Agent Skills, scored by <a href="https://github.com/Zoybzo/skilllint">skilllint</a>.</p>
+      <p class="meta">Generated <time datetime="2026-12-19">2026-12-19</time> &middot; 由 skilllint 自动生成 &middot; Generated automatically by skilllint v0.1.0 <span class="badge">10 scanned &middot; 0 skipped</span></p>
+      <p class="meta">Each repository's skill files are fetched into a temporary directory (via the GitHub API or a shallow clone) and every SKILL.md / AGENTS.md is scanned. The score is the rounded average of the per-file scores (0&ndash;100); click a column heading to sort and type to filter.</p>
+    </header>
+
+    <section class="card" aria-label="Leaderboard">
+      <div class="controls">
+        <input id="search" type="search" placeholder="Filter repositories..." aria-label="Filter repositories">
+        <span class="hint" id="visible-count"></span>
+      </div>
+      <div class="table-wrap">
+      <table id="leaderboard">
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th class="sortable" data-sort="repo" aria-sort="none">Repository</th>
+            <th class="sortable num" data-sort="score" aria-sort="none">Score</th>
+            <th class="sortable" data-sort="grade" aria-sort="none">Grade</th>
+            <th class="sortable num" data-sort="high" aria-sort="none">High</th>
+            <th class="sortable num" data-sort="critical" aria-sort="none">Critical</th>
+            <th class="sortable num" data-sort="medium" aria-sort="none">Medium</th>
+            <th class="sortable num" data-sort="low" aria-sort="none">Low</th>
+            <th class="sortable num" data-sort="info" aria-sort="none">Info</th>
+            <th class="sortable num" data-sort="files" aria-sort="none">Skill files</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr data-search="alexex1993/mcu-skills" data-score="99" data-grade="A" data-high="0" data-files="22">
+          <td class="rank">1</td>
+          <td class="repo"><a href="https://github.com/alexex1993/mcu-skills" rel="noopener noreferrer">alexex1993/mcu-skills</a></td>
+          <td class="num score">99</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">0</td>
+          <td class="num">0</td>
+          <td class="num">3</td>
+          <td class="num">5</td>
+          <td class="num">2</td>
+          <td class="num">22</td>
+        </tr>
+        <tr data-search="obra/superpowers" data-score="98" data-grade="A" data-high="1" data-files="16">
+          <td class="rank">2</td>
+          <td class="repo"><a href="https://github.com/obra/superpowers" rel="noopener noreferrer">obra/superpowers</a></td>
+          <td class="num score">98</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">1</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">16</td>
+        </tr>
+        <tr data-search="lethe044/agentskill-kit" data-score="96" data-grade="A" data-high="7" data-files="28">
+          <td class="rank">3</td>
+          <td class="repo"><a href="https://github.com/Lethe044/agentskill-kit" rel="noopener noreferrer">Lethe044/agentskill-kit</a></td>
+          <td class="num score">96</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">7</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">28</td>
+        </tr>
+        <tr data-search="anthropics/skills" data-score="94" data-grade="A" data-high="6" data-files="20">
+          <td class="rank">4</td>
+          <td class="repo"><a href="https://github.com/anthropics/skills" rel="noopener noreferrer">anthropics/skills</a></td>
+          <td class="num score">94</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">6</td>
+          <td class="num">0</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="num">17</td>
+          <td class="num">20</td>
+        </tr>
+        <tr data-search="attaxr/skill-studio" data-score="94" data-grade="A" data-high="8" data-files="35">
+          <td class="rank">5</td>
+          <td class="repo"><a href="https://github.com/attaxr/skill-studio" rel="noopener noreferrer">attaxr/skill-studio</a></td>
+          <td class="num score">94</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">8</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">25</td>
+          <td class="num">12</td>
+          <td class="num">35</td>
+        </tr>
+        <tr data-search="remotion-dev/skills" data-score="93" data-grade="A" data-high="2" data-files="14">
+          <td class="rank">6</td>
+          <td class="repo"><a href="https://github.com/remotion-dev/skills" rel="noopener noreferrer">remotion-dev/skills</a></td>
+          <td class="num score">93</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">2</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">13</td>
+          <td class="num">31</td>
+          <td class="num">14</td>
+        </tr>
+        <tr data-search="addyosmani/agent-skills" data-score="91" data-grade="A" data-high="14" data-files="27">
+          <td class="rank">7</td>
+          <td class="repo"><a href="https://github.com/addyosmani/agent-skills" rel="noopener noreferrer">addyosmani/agent-skills</a></td>
+          <td class="num score">91</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">14</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="num">10</td>
+          <td class="num">27</td>
+        </tr>
+        <tr data-search="apify/agent-skills" data-score="84" data-grade="B" data-high="6" data-files="9">
+          <td class="rank">8</td>
+          <td class="repo"><a href="https://github.com/apify/agent-skills" rel="noopener noreferrer">apify/agent-skills</a></td>
+          <td class="num score">84</td>
+          <td><span class="grade grade-B">B</span></td>
+          <td class="num high">6</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td class="num">22</td>
+          <td class="num">9</td>
+        </tr>
+        <tr data-search="tmchow/agent-skills" data-score="78" data-grade="B" data-high="6" data-files="5">
+          <td class="rank">9</td>
+          <td class="repo"><a href="https://github.com/tmchow/agent-skills" rel="noopener noreferrer">tmchow/agent-skills</a></td>
+          <td class="num score">78</td>
+          <td><span class="grade grade-B">B</span></td>
+          <td class="num high">6</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">8</td>
+          <td class="num">5</td>
+        </tr>
+        <tr data-search="zeemaicee/project-blueprint" data-score="60" data-grade="C" data-high="4" data-files="2">
+          <td class="rank">10</td>
+          <td class="repo"><a href="https://github.com/ZeeMaicee/project-blueprint" rel="noopener noreferrer">ZeeMaicee/project-blueprint</a></td>
+          <td class="num score">60</td>
+          <td><span class="grade grade-C">C</span></td>
+          <td class="num high">4</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">10</td>
+          <td class="num">0</td>
+          <td class="num">2</td>
+        </tr>
+        </tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No repositories match this filter.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Static snapshot generated by <code>npm run leaderboard</code> from <code>scripts/leaderboard-repos.json</code>. Scores reflect the repository state on the generated date and will change as repositories evolve. &mdash; <a href="https://github.com/Zoybzo/skilllint">skilllint on GitHub</a></p>
+      <p>由 <a href="https://github.com/Zoybzo/skilllint">skilllint</a> 自动生成 / Generated automatically by skilllint.</p>
+    </footer>
+  </main>
+  <script type="application/json" id="leaderboard-data">{"tool":"skilllint","version":"0.1.0","generatedAt":"2026-12-19","repos":[{"repo":"alexex1993/mcu-skills","url":"https://github.com/alexex1993/mcu-skills","score":99,"grade":"A","counts":{"critical":0,"high":0,"medium":3,"low":5,"info":2},"skillFiles":22,"totalFindings":10},{"repo":"obra/superpowers","url":"https://github.com/obra/superpowers","score":98,"grade":"A","counts":{"critical":0,"high":1,"medium":0,"low":2,"info":2},"skillFiles":16,"totalFindings":5},{"repo":"Lethe044/agentskill-kit","url":"https://github.com/Lethe044/agentskill-kit","score":96,"grade":"A","counts":{"critical":0,"high":7,"medium":1,"low":0,"info":1},"skillFiles":28,"totalFindings":9},{"repo":"anthropics/skills","url":"https://github.com/anthropics/skills","score":94,"grade":"A","counts":{"critical":0,"high":6,"medium":4,"low":4,"info":17},"skillFiles":20,"totalFindings":31},{"repo":"attaxr/skill-studio","url":"https://github.com/attaxr/skill-studio","score":94,"grade":"A","counts":{"critical":0,"high":8,"medium":0,"low":25,"info":12},"skillFiles":35,"totalFindings":45},{"repo":"remotion-dev/skills","url":"https://github.com/remotion-dev/skills","score":93,"grade":"A","counts":{"critical":0,"high":2,"medium":0,"low":13,"info":31},"skillFiles":14,"totalFindings":46},{"repo":"addyosmani/agent-skills","url":"https://github.com/addyosmani/agent-skills","score":91,"grade":"A","counts":{"critical":0,"high":14,"medium":1,"low":0,"info":10},"skillFiles":27,"totalFindings":25},{"repo":"apify/agent-skills","url":"https://github.com/apify/agent-skills","score":84,"grade":"B","counts":{"critical":1,"high":6,"medium":1,"low":2,"info":22},"skillFiles":9,"totalFindings":32},{"repo":"tmchow/agent-skills","url":"https://github.com/tmchow/agent-skills","score":78,"grade":"B","counts":{"critical":0,"high":6,"medium":0,"low":1,"info":8},"skillFiles":5,"totalFindings":15},{"repo":"ZeeMaicee/project-blueprint","url":"https://github.com/ZeeMaicee/project-blueprint","score":60,"grade":"C","counts":{"critical":0,"high":4,"medium":1,"low":10,"info":0},"skillFiles":2,"totalFindings":15}],"skipped":[]}</script>
+  <script>
+    (function () {
+      var table = document.getElementById('leaderboard');
+      var tbody = table.querySelector('tbody');
+      var search = document.getElementById('search');
+      var empty = document.getElementById('empty');
+      var visibleCount = document.getElementById('visible-count');
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+      var headers = Array.prototype.slice.call(table.querySelectorAll('th.sortable'));
+      var sortKey = null;
+      var sortDirection = 1;
+
+      function valueOf(row, key) {
+        if (key === 'repo') return row.getAttribute('data-search') || '';
+        if (key === 'grade') return row.getAttribute('data-grade') || '';
+        return Number(row.getAttribute('data-' + key) || 0);
+      }
+
+      function sortRows() {
+        rows.sort(function (a, b) {
+          var av = valueOf(a, sortKey);
+          var bv = valueOf(b, sortKey);
+          if (av < bv) return -1 * sortDirection;
+          if (av > bv) return 1 * sortDirection;
+          return (a.getAttribute('data-search') || '').localeCompare(b.getAttribute('data-search') || '');
+        });
+        rows.forEach(function (row) { tbody.appendChild(row); });
+      }
+
+      function applyFilter() {
+        var query = search.value.trim().toLowerCase();
+        var shown = 0;
+        rows.forEach(function (row) {
+          var match = !query || (row.getAttribute('data-search') || '').indexOf(query) !== -1;
+          row.hidden = !match;
+          if (match) {
+            shown += 1;
+            row.querySelector('.rank').textContent = String(shown);
+          }
+        });
+        empty.hidden = shown !== 0;
+        visibleCount.textContent = shown + ' of ' + rows.length + ' repositories';
+      }
+
+      headers.forEach(function (th) {
+        function activate() {
+          var key = th.getAttribute('data-sort');
+          if (sortKey === key) {
+            sortDirection = -sortDirection;
+          } else {
+            sortKey = key;
+            sortDirection = key === 'repo' || key === 'grade' ? 1 : -1;
+          }
+          headers.forEach(function (other) { other.setAttribute('aria-sort', 'none'); });
+          th.setAttribute('aria-sort', sortDirection === 1 ? 'ascending' : 'descending');
+          sortRows();
+          applyFilter();
+        }
+        th.addEventListener('click', activate);
+        th.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); }
+        });
+        th.setAttribute('tabindex', '0');
+        th.setAttribute('role', 'button');
+      });
+
+      search.addEventListener('input', applyFilter);
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

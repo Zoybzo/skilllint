@@ -1,0 +1,318 @@
+fiction-craft-skills/fixtures/beats-ready/AGENTS.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/fixtures/draft-only/AGENTS.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/fixtures/drafted/AGENTS.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/fixtures/empty-scaffolded/AGENTS.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/fixtures/grilled/AGENTS.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/fixtures/reviewed/AGENTS.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/fixtures/serial/AGENTS.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/fixtures/spec-only/AGENTS.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/fixtures/with-instructions/AGENTS.md  grade A  score 97/100
+  low Q-010 fiction-craft-skills/fixtures/with-instructions/AGENTS.md:1 Body has no usage example, code block, or step list.
+      | # Notes for the agent
+      advice: Add a short example or a numbered list of steps.
+
+fiction-craft-skills/skills/character-arc-types/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-capability-design/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-first-entry/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-flaws-restrictions-limitations/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-floating-outline-for-dialogue/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-iconic-characters/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-motivation-discovery-questions/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-overused-trait-trap/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-presenting-a-character/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-proactive-relatable-capable/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-proactivity-toolkit/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-relatability-toolkit/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-villain-and-antihero-patterns/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character-writing-unfamiliar-backgrounds/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/character/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/foundations-alpha-beta-readers/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/foundations-artist-mindset/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/foundations-chef-not-cook/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/foundations-gardener-architect/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/foundations-revision-guide/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/foundations-writing-group-rules/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/foundations/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/magic-first-law/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/magic-hard-and-soft/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/magic-internal-and-external-logic/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/magic-second-law/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/magic-third-law/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/magic-worldbuilding/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/magic-zeroth-law/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-archetypes/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-big-p-little-p/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-causal-bridges/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-cheer-moment-sanderlanche/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-climax-placement-aftermath/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-cold-open-microcosm/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-foreshadowing-twists/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-kinds-of-promises/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-layering-conflict/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-outline-interwoven-cycles/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-payoff-deniability-forgotten-promise/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-promise-progress-payoff/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-reveal-boundaries/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-scale-of-plot/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-story-circle/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-structure-model/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-three-act-structure/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-try-fail-cycle/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-twists-promise-and-wish/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-types-of-progress/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot-yes-but-no-and/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/plot/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/prose-ai-tells/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/prose-craft/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/scene-access-limits/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/scene-and-sequel/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/scene-craft/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/scene-dialogue-behavior/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/show-dont-tell/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-adopt/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-cast/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-check/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-continue/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-develop/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-draft/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-edits/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-learn/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-next/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-onboard/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-plan/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-revise/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-steer/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-voice/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/story-worldbuild/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/viewpoint-and-tense/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-gorilla-in-the-phone-booth/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-hollow-iceberg/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-idea-intersection/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-learning-curve-and-exposition/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-naming/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-pyramid-of-abstraction/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-three-part-split/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-viewpoint-filtered-description/SKILL.md  grade A  score 100/100
+  no findings
+
+fiction-craft-skills/skills/worldbuilding-worldbuilders-disease/SKILL.md  grade A  score 100/100
+  no findings
+
+g4-ds-orchestrate/SKILL.md  grade A  score 100/100
+  no findings
+
+gemlatch-delegate/SKILL.md  grade B  score 79/100
+  info EXT-007 gemlatch-delegate/SKILL.md:95 External link: http://127.0.0.1:3006/health
+      | curl --noproxy '*' -fsS http://127.0.0.1:3006/health
+      advice: Verify the link points to a trusted destination; prefer pinned, official sources.
+  high PRIV-001 gemlatch-delegate/SKILL.md:189 References a credential store, private key, environment file, or browser secrets path.
+      | - **Least privilege:** pass the narrowest project workspace needed; avoid `.env`,
+      advice: Do not read or reference credential stores from a skill; ask the user for scoped configuration instead.
+
+orca-auto-title/SKILL.md  grade A  score 100/100
+  no findings
+
+orca-cli/SKILL.md  grade A  score 100/100
+  no findings
+
+orca-computer-use/SKILL.md  grade A  score 100/100
+  no findings
+
+orca-linear/SKILL.md  grade A  score 100/100
+  no findings
+
+orchestration/SKILL.md  grade A  score 100/100
+  no findings
+
+pet-film-portrait/SKILL.md  grade A  score 100/100
+  no findings
+
+story-architect/SKILL.md  grade A  score 100/100
+  no findings
+
+workbench/SKILL.md  grade A  score 99/100
+  info EXT-007 workbench/SKILL.md:14 External link: https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey
+      | Docs it references: https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey
+      advice: Verify the link points to a trusted destination; prefer pinned, official sources.
+
+Summary: 102 file(s), score 100/100 (grade A), passed: no
+Counts: critical 0, high 1, medium 0, low 1, info 2
+Lowest: gemlatch-delegate/SKILL.md (79/100, grade B)
