@@ -1,22 +1,180 @@
 {
   "tool": "skilllint",
   "version": "0.1.0",
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "repos": [
     {
-      "repo": "alexex1993/mcu-skills",
-      "url": "https://github.com/alexex1993/mcu-skills",
-      "score": 99,
+      "repo": "TiElixir/blender-anything",
+      "url": "https://github.com/TiElixir/blender-anything",
+      "score": 100,
       "grade": "A",
       "counts": {
         "critical": 0,
         "high": 0,
-        "medium": 3,
-        "low": 5,
-        "info": 2
+        "medium": 0,
+        "low": 0,
+        "info": 0
       },
-      "skillFiles": 22,
-      "totalFindings": 10
+      "skillFiles": 1,
+      "mcpFiles": 0,
+      "totalFiles": 1,
+      "totalFindings": 0,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 0,
+        "destructive": 0,
+        "quality": 0,
+        "mcp": 0
+      },
+      "topRules": []
+    },
+    {
+      "repo": "agnogad/ohmyrust",
+      "url": "https://github.com/agnogad/ohmyrust",
+      "score": 100,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "skillFiles": 1,
+      "mcpFiles": 0,
+      "totalFiles": 1,
+      "totalFindings": 0,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 0,
+        "destructive": 0,
+        "quality": 0,
+        "mcp": 0
+      },
+      "topRules": []
+    },
+    {
+      "repo": "facebookresearch/code-proof",
+      "url": "https://github.com/facebookresearch/code-proof",
+      "score": 100,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "skillFiles": 2,
+      "mcpFiles": 0,
+      "totalFiles": 2,
+      "totalFindings": 0,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 0,
+        "destructive": 0,
+        "quality": 0,
+        "mcp": 0
+      },
+      "topRules": []
+    },
+    {
+      "repo": "xikhar/pixelcore",
+      "url": "https://github.com/xikhar/pixelcore",
+      "score": 100,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "skillFiles": 1,
+      "mcpFiles": 0,
+      "totalFiles": 1,
+      "totalFindings": 0,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 0,
+        "destructive": 0,
+        "quality": 0,
+        "mcp": 0
+      },
+      "topRules": []
+    },
+    {
+      "repo": "bharinosha/stock-research",
+      "url": "https://github.com/bharinosha/stock-research",
+      "score": 98,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 56
+      },
+      "skillFiles": 28,
+      "mcpFiles": 0,
+      "totalFiles": 28,
+      "totalFindings": 56,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 56,
+        "destructive": 0,
+        "quality": 0,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 56
+        }
+      ]
+    },
+    {
+      "repo": "ndragun92/gamedev-craft",
+      "url": "https://github.com/ndragun92/gamedev-craft",
+      "score": 98,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 13,
+        "info": 1
+      },
+      "skillFiles": 20,
+      "mcpFiles": 0,
+      "totalFiles": 20,
+      "totalFindings": 14,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 1,
+        "destructive": 0,
+        "quality": 13,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "Q-006",
+          "severity": "low",
+          "count": 13
+        },
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 1
+        }
+      ]
     },
     {
       "repo": "obra/superpowers",
@@ -31,22 +189,86 @@
         "info": 2
       },
       "skillFiles": 16,
-      "totalFindings": 5
+      "mcpFiles": 0,
+      "totalFiles": 16,
+      "totalFindings": 5,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 1,
+        "external-script": 2,
+        "destructive": 0,
+        "quality": 2,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "Q-011",
+          "severity": "low",
+          "count": 2
+        },
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 2
+        },
+        {
+          "ruleId": "PRIV-004",
+          "severity": "high",
+          "count": 1
+        }
+      ]
     },
     {
-      "repo": "Lethe044/agentskill-kit",
-      "url": "https://github.com/Lethe044/agentskill-kit",
+      "repo": "githubnext/pdd-kit",
+      "url": "https://github.com/githubnext/pdd-kit",
       "score": 96,
       "grade": "A",
       "counts": {
         "critical": 0,
-        "high": 7,
-        "medium": 1,
-        "low": 0,
-        "info": 1
+        "high": 24,
+        "medium": 0,
+        "low": 69,
+        "info": 48
       },
-      "skillFiles": 28,
-      "totalFindings": 9
+      "skillFiles": 193,
+      "mcpFiles": 5,
+      "totalFiles": 198,
+      "totalFindings": 141,
+      "categories": {
+        "prompt-injection": 16,
+        "privilege": 8,
+        "external-script": 48,
+        "destructive": 0,
+        "quality": 64,
+        "mcp": 5
+      },
+      "topRules": [
+        {
+          "ruleId": "Q-006",
+          "severity": "low",
+          "count": 48
+        },
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 48
+        },
+        {
+          "ruleId": "Q-011",
+          "severity": "low",
+          "count": 16
+        },
+        {
+          "ruleId": "PI-006",
+          "severity": "high",
+          "count": 8
+        },
+        {
+          "ruleId": "PI-008",
+          "severity": "high",
+          "count": 8
+        }
+      ]
     },
     {
       "repo": "anthropics/skills",
@@ -61,97 +283,306 @@
         "info": 17
       },
       "skillFiles": 20,
-      "totalFindings": 31
+      "mcpFiles": 0,
+      "totalFiles": 20,
+      "totalFindings": 31,
+      "categories": {
+        "prompt-injection": 6,
+        "privilege": 0,
+        "external-script": 17,
+        "destructive": 1,
+        "quality": 7,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 17
+        },
+        {
+          "ruleId": "PI-006",
+          "severity": "high",
+          "count": 5
+        },
+        {
+          "ruleId": "Q-006",
+          "severity": "low",
+          "count": 3
+        },
+        {
+          "ruleId": "DEST-011",
+          "severity": "high",
+          "count": 1
+        },
+        {
+          "ruleId": "PI-005",
+          "severity": "medium",
+          "count": 1
+        }
+      ]
     },
     {
-      "repo": "attaxr/skill-studio",
-      "url": "https://github.com/attaxr/skill-studio",
+      "repo": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
       "score": 94,
       "grade": "A",
       "counts": {
         "critical": 0,
-        "high": 8,
-        "medium": 0,
-        "low": 25,
-        "info": 12
+        "high": 6,
+        "medium": 2,
+        "low": 48,
+        "info": 6
       },
-      "skillFiles": 35,
-      "totalFindings": 45
+      "skillFiles": 40,
+      "mcpFiles": 0,
+      "totalFiles": 40,
+      "totalFindings": 62,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 5,
+        "external-script": 6,
+        "destructive": 1,
+        "quality": 50,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "Q-006",
+          "severity": "low",
+          "count": 24
+        },
+        {
+          "ruleId": "Q-011",
+          "severity": "low",
+          "count": 10
+        },
+        {
+          "ruleId": "Q-009",
+          "severity": "low",
+          "count": 8
+        },
+        {
+          "ruleId": "Q-010",
+          "severity": "low",
+          "count": 6
+        },
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 6
+        }
+      ]
     },
     {
-      "repo": "remotion-dev/skills",
-      "url": "https://github.com/remotion-dev/skills",
+      "repo": "xzx34/PaperDraw",
+      "url": "https://github.com/xzx34/PaperDraw",
       "score": 93,
       "grade": "A",
       "counts": {
         "critical": 0,
-        "high": 2,
-        "medium": 0,
-        "low": 13,
-        "info": 31
+        "high": 0,
+        "medium": 1,
+        "low": 2,
+        "info": 0
       },
-      "skillFiles": 14,
-      "totalFindings": 46
+      "skillFiles": 2,
+      "mcpFiles": 0,
+      "totalFiles": 2,
+      "totalFindings": 3,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 0,
+        "destructive": 0,
+        "quality": 3,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "Q-004",
+          "severity": "medium",
+          "count": 1
+        },
+        {
+          "ruleId": "Q-009",
+          "severity": "low",
+          "count": 1
+        },
+        {
+          "ruleId": "Q-010",
+          "severity": "low",
+          "count": 1
+        }
+      ]
     },
     {
-      "repo": "addyosmani/agent-skills",
-      "url": "https://github.com/addyosmani/agent-skills",
+      "repo": "CharlieDreemur/Anyone3D",
+      "url": "https://github.com/CharlieDreemur/Anyone3D",
+      "score": 92,
+      "grade": "A",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      },
+      "skillFiles": 1,
+      "mcpFiles": 0,
+      "totalFiles": 1,
+      "totalFindings": 1,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 0,
+        "destructive": 0,
+        "quality": 1,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "Q-004",
+          "severity": "medium",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "repo": "cayden970207/nb3-pixel-character-craft",
+      "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
       "score": 91,
       "grade": "A",
       "counts": {
         "critical": 0,
-        "high": 14,
+        "high": 0,
         "medium": 1,
         "low": 0,
-        "info": 10
+        "info": 1
       },
-      "skillFiles": 27,
-      "totalFindings": 25
+      "skillFiles": 1,
+      "mcpFiles": 0,
+      "totalFiles": 1,
+      "totalFindings": 2,
+      "categories": {
+        "prompt-injection": 0,
+        "privilege": 0,
+        "external-script": 1,
+        "destructive": 0,
+        "quality": 1,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "Q-004",
+          "severity": "medium",
+          "count": 1
+        },
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 1
+        }
+      ]
     },
     {
-      "repo": "apify/agent-skills",
-      "url": "https://github.com/apify/agent-skills",
-      "score": 84,
+      "repo": "Intelfy-Co/virality-skills",
+      "url": "https://github.com/Intelfy-Co/virality-skills",
+      "score": 86,
+      "grade": "B",
+      "counts": {
+        "critical": 0,
+        "high": 3,
+        "medium": 0,
+        "low": 4,
+        "info": 17
+      },
+      "skillFiles": 4,
+      "mcpFiles": 0,
+      "totalFiles": 4,
+      "totalFindings": 24,
+      "categories": {
+        "prompt-injection": 3,
+        "privilege": 0,
+        "external-script": 17,
+        "destructive": 0,
+        "quality": 4,
+        "mcp": 0
+      },
+      "topRules": [
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 17
+        },
+        {
+          "ruleId": "PI-006",
+          "severity": "high",
+          "count": 3
+        },
+        {
+          "ruleId": "Q-011",
+          "severity": "low",
+          "count": 3
+        },
+        {
+          "ruleId": "Q-006",
+          "severity": "low",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "repo": "huggingface/skills",
+      "url": "https://github.com/huggingface/skills",
+      "score": 83,
       "grade": "B",
       "counts": {
         "critical": 1,
-        "high": 6,
+        "high": 23,
         "medium": 1,
-        "low": 2,
-        "info": 22
+        "low": 17,
+        "info": 64
       },
-      "skillFiles": 9,
-      "totalFindings": 32
-    },
-    {
-      "repo": "tmchow/agent-skills",
-      "url": "https://github.com/tmchow/agent-skills",
-      "score": 78,
-      "grade": "B",
-      "counts": {
-        "critical": 0,
-        "high": 6,
-        "medium": 0,
-        "low": 1,
-        "info": 8
+      "skillFiles": 29,
+      "mcpFiles": 1,
+      "totalFiles": 30,
+      "totalFindings": 106,
+      "categories": {
+        "prompt-injection": 16,
+        "privilege": 3,
+        "external-script": 65,
+        "destructive": 5,
+        "quality": 17,
+        "mcp": 0
       },
-      "skillFiles": 5,
-      "totalFindings": 15
-    },
-    {
-      "repo": "ZeeMaicee/project-blueprint",
-      "url": "https://github.com/ZeeMaicee/project-blueprint",
-      "score": 60,
-      "grade": "C",
-      "counts": {
-        "critical": 0,
-        "high": 4,
-        "medium": 1,
-        "low": 10,
-        "info": 0
-      },
-      "skillFiles": 2,
-      "totalFindings": 15
+      "topRules": [
+        {
+          "ruleId": "EXT-007",
+          "severity": "info",
+          "count": 64
+        },
+        {
+          "ruleId": "PI-006",
+          "severity": "high",
+          "count": 13
+        },
+        {
+          "ruleId": "Q-011",
+          "severity": "low",
+          "count": 13
+        },
+        {
+          "ruleId": "DEST-011",
+          "severity": "high",
+          "count": 5
+        },
+        {
+          "ruleId": "PRIV-001",
+          "severity": "high",
+          "count": 3
+        }
+      ]
     }
   ],
   "skipped": []

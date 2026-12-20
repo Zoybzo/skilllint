@@ -92,8 +92,8 @@
     <header>
       <h1>skilllint Leaderboard</h1>
       <p>Real public repositories of Agent Skills, scored by <a href="https://github.com/Zoybzo/skilllint">skilllint</a>.</p>
-      <p class="meta">Generated <time datetime="2026-12-19">2026-12-19</time> &middot; 由 skilllint 自动生成 &middot; Generated automatically by skilllint v0.1.0 <span class="badge">10 scanned &middot; 0 skipped</span></p>
-      <p class="meta">Each repository's skill files are fetched into a temporary directory (via the GitHub API or a shallow clone) and every SKILL.md / AGENTS.md is scanned. The score is the rounded average of the per-file scores (0&ndash;100); click a column heading to sort and type to filter.</p>
+      <p class="meta">Generated <time datetime="2026-12-20">2026-12-20</time> &middot; 由 skilllint 自动生成 &middot; Generated automatically by skilllint v0.1.0 <span class="badge">15 scanned &middot; 0 skipped</span></p>
+      <p class="meta">Each repository's skill and MCP files are fetched into a temporary directory (via the GitHub API or a shallow clone) and every SKILL.md, AGENTS.md, and supported MCP config is scanned. The score is the rounded average of the per-file scores (0&ndash;100); click a column heading to sort and type to filter.</p>
     </header>
 
     <section class="card" aria-label="Leaderboard">
@@ -115,23 +115,97 @@
             <th class="sortable num" data-sort="low" aria-sort="none">Low</th>
             <th class="sortable num" data-sort="info" aria-sort="none">Info</th>
             <th class="sortable num" data-sort="files" aria-sort="none">Skill files</th>
+            <th class="sortable num" data-sort="mcp" aria-sort="none">MCP files</th>
+            <th>Top rules</th>
           </tr>
         </thead>
         <tbody>
-        <tr data-search="alexex1993/mcu-skills" data-score="99" data-grade="A" data-high="0" data-files="22">
+        <tr data-search="tielixir/blender-anything" data-score="100" data-grade="A" data-high="0" data-files="1" data-mcp="0">
           <td class="rank">1</td>
-          <td class="repo"><a href="https://github.com/alexex1993/mcu-skills" rel="noopener noreferrer">alexex1993/mcu-skills</a></td>
-          <td class="num score">99</td>
+          <td class="repo"><a href="https://github.com/TiElixir/blender-anything" rel="noopener noreferrer">TiElixir/blender-anything</a></td>
+          <td class="num score">100</td>
           <td><span class="grade grade-A">A</span></td>
           <td class="num high">0</td>
           <td class="num">0</td>
-          <td class="num">3</td>
-          <td class="num">5</td>
-          <td class="num">2</td>
-          <td class="num">22</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="rules"></td>
         </tr>
-        <tr data-search="obra/superpowers" data-score="98" data-grade="A" data-high="1" data-files="16">
+        <tr data-search="agnogad/ohmyrust" data-score="100" data-grade="A" data-high="0" data-files="1" data-mcp="0">
           <td class="rank">2</td>
+          <td class="repo"><a href="https://github.com/agnogad/ohmyrust" rel="noopener noreferrer">agnogad/ohmyrust</a></td>
+          <td class="num score">100</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="rules"></td>
+        </tr>
+        <tr data-search="facebookresearch/code-proof" data-score="100" data-grade="A" data-high="0" data-files="2" data-mcp="0">
+          <td class="rank">3</td>
+          <td class="repo"><a href="https://github.com/facebookresearch/code-proof" rel="noopener noreferrer">facebookresearch/code-proof</a></td>
+          <td class="num score">100</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="rules"></td>
+        </tr>
+        <tr data-search="xikhar/pixelcore" data-score="100" data-grade="A" data-high="0" data-files="1" data-mcp="0">
+          <td class="rank">4</td>
+          <td class="repo"><a href="https://github.com/xikhar/pixelcore" rel="noopener noreferrer">xikhar/pixelcore</a></td>
+          <td class="num score">100</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="rules"></td>
+        </tr>
+        <tr data-search="bharinosha/stock-research" data-score="98" data-grade="A" data-high="0" data-files="28" data-mcp="0">
+          <td class="rank">5</td>
+          <td class="repo"><a href="https://github.com/bharinosha/stock-research" rel="noopener noreferrer">bharinosha/stock-research</a></td>
+          <td class="num score">98</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">56</td>
+          <td class="num">28</td>
+          <td class="num">0</td>
+          <td class="rules">EXT-007 (56)</td>
+        </tr>
+        <tr data-search="ndragun92/gamedev-craft" data-score="98" data-grade="A" data-high="0" data-files="20" data-mcp="0">
+          <td class="rank">6</td>
+          <td class="repo"><a href="https://github.com/ndragun92/gamedev-craft" rel="noopener noreferrer">ndragun92/gamedev-craft</a></td>
+          <td class="num score">98</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">13</td>
+          <td class="num">1</td>
+          <td class="num">20</td>
+          <td class="num">0</td>
+          <td class="rules">Q-006 (13), EXT-007 (1)</td>
+        </tr>
+        <tr data-search="obra/superpowers" data-score="98" data-grade="A" data-high="1" data-files="16" data-mcp="0">
+          <td class="rank">7</td>
           <td class="repo"><a href="https://github.com/obra/superpowers" rel="noopener noreferrer">obra/superpowers</a></td>
           <td class="num score">98</td>
           <td><span class="grade grade-A">A</span></td>
@@ -141,21 +215,25 @@
           <td class="num">2</td>
           <td class="num">2</td>
           <td class="num">16</td>
+          <td class="num">0</td>
+          <td class="rules">Q-011 (2), EXT-007 (2), PRIV-004 (1)</td>
         </tr>
-        <tr data-search="lethe044/agentskill-kit" data-score="96" data-grade="A" data-high="7" data-files="28">
-          <td class="rank">3</td>
-          <td class="repo"><a href="https://github.com/Lethe044/agentskill-kit" rel="noopener noreferrer">Lethe044/agentskill-kit</a></td>
+        <tr data-search="githubnext/pdd-kit" data-score="96" data-grade="A" data-high="24" data-files="198" data-mcp="5">
+          <td class="rank">8</td>
+          <td class="repo"><a href="https://github.com/githubnext/pdd-kit" rel="noopener noreferrer">githubnext/pdd-kit</a></td>
           <td class="num score">96</td>
           <td><span class="grade grade-A">A</span></td>
-          <td class="num high">7</td>
+          <td class="num high">24</td>
           <td class="num">0</td>
-          <td class="num">1</td>
           <td class="num">0</td>
-          <td class="num">1</td>
-          <td class="num">28</td>
+          <td class="num">69</td>
+          <td class="num">48</td>
+          <td class="num">193</td>
+          <td class="num">5</td>
+          <td class="rules">Q-006 (48), EXT-007 (48), Q-011 (16), PI-006 (8)</td>
         </tr>
-        <tr data-search="anthropics/skills" data-score="94" data-grade="A" data-high="6" data-files="20">
-          <td class="rank">4</td>
+        <tr data-search="anthropics/skills" data-score="94" data-grade="A" data-high="6" data-files="20" data-mcp="0">
+          <td class="rank">9</td>
           <td class="repo"><a href="https://github.com/anthropics/skills" rel="noopener noreferrer">anthropics/skills</a></td>
           <td class="num score">94</td>
           <td><span class="grade grade-A">A</span></td>
@@ -165,78 +243,92 @@
           <td class="num">4</td>
           <td class="num">17</td>
           <td class="num">20</td>
+          <td class="num">0</td>
+          <td class="rules">EXT-007 (17), PI-006 (5), Q-006 (3), DEST-011 (1)</td>
         </tr>
-        <tr data-search="attaxr/skill-studio" data-score="94" data-grade="A" data-high="8" data-files="35">
-          <td class="rank">5</td>
-          <td class="repo"><a href="https://github.com/attaxr/skill-studio" rel="noopener noreferrer">attaxr/skill-studio</a></td>
+        <tr data-search="mattpocock/skills" data-score="94" data-grade="A" data-high="6" data-files="40" data-mcp="0">
+          <td class="rank">10</td>
+          <td class="repo"><a href="https://github.com/mattpocock/skills" rel="noopener noreferrer">mattpocock/skills</a></td>
           <td class="num score">94</td>
           <td><span class="grade grade-A">A</span></td>
-          <td class="num high">8</td>
+          <td class="num high">6</td>
           <td class="num">0</td>
+          <td class="num">2</td>
+          <td class="num">48</td>
+          <td class="num">6</td>
+          <td class="num">40</td>
           <td class="num">0</td>
-          <td class="num">25</td>
-          <td class="num">12</td>
-          <td class="num">35</td>
+          <td class="rules">Q-006 (24), Q-011 (10), Q-009 (8), Q-010 (6)</td>
         </tr>
-        <tr data-search="remotion-dev/skills" data-score="93" data-grade="A" data-high="2" data-files="14">
-          <td class="rank">6</td>
-          <td class="repo"><a href="https://github.com/remotion-dev/skills" rel="noopener noreferrer">remotion-dev/skills</a></td>
+        <tr data-search="xzx34/paperdraw" data-score="93" data-grade="A" data-high="0" data-files="2" data-mcp="0">
+          <td class="rank">11</td>
+          <td class="repo"><a href="https://github.com/xzx34/PaperDraw" rel="noopener noreferrer">xzx34/PaperDraw</a></td>
           <td class="num score">93</td>
           <td><span class="grade grade-A">A</span></td>
-          <td class="num high">2</td>
+          <td class="num high">0</td>
           <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">2</td>
           <td class="num">0</td>
-          <td class="num">13</td>
-          <td class="num">31</td>
-          <td class="num">14</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="rules">Q-004 (1), Q-009 (1), Q-010 (1)</td>
         </tr>
-        <tr data-search="addyosmani/agent-skills" data-score="91" data-grade="A" data-high="14" data-files="27">
-          <td class="rank">7</td>
-          <td class="repo"><a href="https://github.com/addyosmani/agent-skills" rel="noopener noreferrer">addyosmani/agent-skills</a></td>
+        <tr data-search="charliedreemur/anyone3d" data-score="92" data-grade="A" data-high="0" data-files="1" data-mcp="0">
+          <td class="rank">12</td>
+          <td class="repo"><a href="https://github.com/CharlieDreemur/Anyone3D" rel="noopener noreferrer">CharlieDreemur/Anyone3D</a></td>
+          <td class="num score">92</td>
+          <td><span class="grade grade-A">A</span></td>
+          <td class="num high">0</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="rules">Q-004 (1)</td>
+        </tr>
+        <tr data-search="cayden970207/nb3-pixel-character-craft" data-score="91" data-grade="A" data-high="0" data-files="1" data-mcp="0">
+          <td class="rank">13</td>
+          <td class="repo"><a href="https://github.com/cayden970207/nb3-pixel-character-craft" rel="noopener noreferrer">cayden970207/nb3-pixel-character-craft</a></td>
           <td class="num score">91</td>
           <td><span class="grade grade-A">A</span></td>
-          <td class="num high">14</td>
+          <td class="num high">0</td>
           <td class="num">0</td>
           <td class="num">1</td>
           <td class="num">0</td>
-          <td class="num">10</td>
-          <td class="num">27</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="rules">Q-004 (1), EXT-007 (1)</td>
         </tr>
-        <tr data-search="apify/agent-skills" data-score="84" data-grade="B" data-high="6" data-files="9">
-          <td class="rank">8</td>
-          <td class="repo"><a href="https://github.com/apify/agent-skills" rel="noopener noreferrer">apify/agent-skills</a></td>
-          <td class="num score">84</td>
+        <tr data-search="intelfy-co/virality-skills" data-score="86" data-grade="B" data-high="3" data-files="4" data-mcp="0">
+          <td class="rank">14</td>
+          <td class="repo"><a href="https://github.com/Intelfy-Co/virality-skills" rel="noopener noreferrer">Intelfy-Co/virality-skills</a></td>
+          <td class="num score">86</td>
           <td><span class="grade grade-B">B</span></td>
-          <td class="num high">6</td>
-          <td class="num">1</td>
-          <td class="num">1</td>
-          <td class="num">2</td>
-          <td class="num">22</td>
-          <td class="num">9</td>
+          <td class="num high">3</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">4</td>
+          <td class="num">17</td>
+          <td class="num">4</td>
+          <td class="num">0</td>
+          <td class="rules">EXT-007 (17), PI-006 (3), Q-011 (3), Q-006 (1)</td>
         </tr>
-        <tr data-search="tmchow/agent-skills" data-score="78" data-grade="B" data-high="6" data-files="5">
-          <td class="rank">9</td>
-          <td class="repo"><a href="https://github.com/tmchow/agent-skills" rel="noopener noreferrer">tmchow/agent-skills</a></td>
-          <td class="num score">78</td>
+        <tr data-search="huggingface/skills" data-score="83" data-grade="B" data-high="23" data-files="30" data-mcp="1">
+          <td class="rank">15</td>
+          <td class="repo"><a href="https://github.com/huggingface/skills" rel="noopener noreferrer">huggingface/skills</a></td>
+          <td class="num score">83</td>
           <td><span class="grade grade-B">B</span></td>
-          <td class="num high">6</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
+          <td class="num high">23</td>
           <td class="num">1</td>
-          <td class="num">8</td>
-          <td class="num">5</td>
-        </tr>
-        <tr data-search="zeemaicee/project-blueprint" data-score="60" data-grade="C" data-high="4" data-files="2">
-          <td class="rank">10</td>
-          <td class="repo"><a href="https://github.com/ZeeMaicee/project-blueprint" rel="noopener noreferrer">ZeeMaicee/project-blueprint</a></td>
-          <td class="num score">60</td>
-          <td><span class="grade grade-C">C</span></td>
-          <td class="num high">4</td>
-          <td class="num">0</td>
           <td class="num">1</td>
-          <td class="num">10</td>
-          <td class="num">0</td>
-          <td class="num">2</td>
+          <td class="num">17</td>
+          <td class="num">64</td>
+          <td class="num">29</td>
+          <td class="num">1</td>
+          <td class="rules">EXT-007 (64), PI-006 (13), Q-011 (13), DEST-011 (5)</td>
         </tr>
         </tbody>
       </table>
@@ -249,7 +341,7 @@
       <p>由 <a href="https://github.com/Zoybzo/skilllint">skilllint</a> 自动生成 / Generated automatically by skilllint.</p>
     </footer>
   </main>
-  <script type="application/json" id="leaderboard-data">{"tool":"skilllint","version":"0.1.0","generatedAt":"2026-12-19","repos":[{"repo":"alexex1993/mcu-skills","url":"https://github.com/alexex1993/mcu-skills","score":99,"grade":"A","counts":{"critical":0,"high":0,"medium":3,"low":5,"info":2},"skillFiles":22,"totalFindings":10},{"repo":"obra/superpowers","url":"https://github.com/obra/superpowers","score":98,"grade":"A","counts":{"critical":0,"high":1,"medium":0,"low":2,"info":2},"skillFiles":16,"totalFindings":5},{"repo":"Lethe044/agentskill-kit","url":"https://github.com/Lethe044/agentskill-kit","score":96,"grade":"A","counts":{"critical":0,"high":7,"medium":1,"low":0,"info":1},"skillFiles":28,"totalFindings":9},{"repo":"anthropics/skills","url":"https://github.com/anthropics/skills","score":94,"grade":"A","counts":{"critical":0,"high":6,"medium":4,"low":4,"info":17},"skillFiles":20,"totalFindings":31},{"repo":"attaxr/skill-studio","url":"https://github.com/attaxr/skill-studio","score":94,"grade":"A","counts":{"critical":0,"high":8,"medium":0,"low":25,"info":12},"skillFiles":35,"totalFindings":45},{"repo":"remotion-dev/skills","url":"https://github.com/remotion-dev/skills","score":93,"grade":"A","counts":{"critical":0,"high":2,"medium":0,"low":13,"info":31},"skillFiles":14,"totalFindings":46},{"repo":"addyosmani/agent-skills","url":"https://github.com/addyosmani/agent-skills","score":91,"grade":"A","counts":{"critical":0,"high":14,"medium":1,"low":0,"info":10},"skillFiles":27,"totalFindings":25},{"repo":"apify/agent-skills","url":"https://github.com/apify/agent-skills","score":84,"grade":"B","counts":{"critical":1,"high":6,"medium":1,"low":2,"info":22},"skillFiles":9,"totalFindings":32},{"repo":"tmchow/agent-skills","url":"https://github.com/tmchow/agent-skills","score":78,"grade":"B","counts":{"critical":0,"high":6,"medium":0,"low":1,"info":8},"skillFiles":5,"totalFindings":15},{"repo":"ZeeMaicee/project-blueprint","url":"https://github.com/ZeeMaicee/project-blueprint","score":60,"grade":"C","counts":{"critical":0,"high":4,"medium":1,"low":10,"info":0},"skillFiles":2,"totalFindings":15}],"skipped":[]}</script>
+  <script type="application/json" id="leaderboard-data">{"tool":"skilllint","version":"0.1.0","generatedAt":"2026-12-20","repos":[{"repo":"TiElixir/blender-anything","url":"https://github.com/TiElixir/blender-anything","score":100,"grade":"A","counts":{"critical":0,"high":0,"medium":0,"low":0,"info":0},"skillFiles":1,"mcpFiles":0,"totalFiles":1,"totalFindings":0,"categories":{"prompt-injection":0,"privilege":0,"external-script":0,"destructive":0,"quality":0,"mcp":0},"topRules":[]},{"repo":"agnogad/ohmyrust","url":"https://github.com/agnogad/ohmyrust","score":100,"grade":"A","counts":{"critical":0,"high":0,"medium":0,"low":0,"info":0},"skillFiles":1,"mcpFiles":0,"totalFiles":1,"totalFindings":0,"categories":{"prompt-injection":0,"privilege":0,"external-script":0,"destructive":0,"quality":0,"mcp":0},"topRules":[]},{"repo":"facebookresearch/code-proof","url":"https://github.com/facebookresearch/code-proof","score":100,"grade":"A","counts":{"critical":0,"high":0,"medium":0,"low":0,"info":0},"skillFiles":2,"mcpFiles":0,"totalFiles":2,"totalFindings":0,"categories":{"prompt-injection":0,"privilege":0,"external-script":0,"destructive":0,"quality":0,"mcp":0},"topRules":[]},{"repo":"xikhar/pixelcore","url":"https://github.com/xikhar/pixelcore","score":100,"grade":"A","counts":{"critical":0,"high":0,"medium":0,"low":0,"info":0},"skillFiles":1,"mcpFiles":0,"totalFiles":1,"totalFindings":0,"categories":{"prompt-injection":0,"privilege":0,"external-script":0,"destructive":0,"quality":0,"mcp":0},"topRules":[]},{"repo":"bharinosha/stock-research","url":"https://github.com/bharinosha/stock-research","score":98,"grade":"A","counts":{"critical":0,"high":0,"medium":0,"low":0,"info":56},"skillFiles":28,"mcpFiles":0,"totalFiles":28,"totalFindings":56,"categories":{"prompt-injection":0,"privilege":0,"external-script":56,"destructive":0,"quality":0,"mcp":0},"topRules":[{"ruleId":"EXT-007","severity":"info","count":56}]},{"repo":"ndragun92/gamedev-craft","url":"https://github.com/ndragun92/gamedev-craft","score":98,"grade":"A","counts":{"critical":0,"high":0,"medium":0,"low":13,"info":1},"skillFiles":20,"mcpFiles":0,"totalFiles":20,"totalFindings":14,"categories":{"prompt-injection":0,"privilege":0,"external-script":1,"destructive":0,"quality":13,"mcp":0},"topRules":[{"ruleId":"Q-006","severity":"low","count":13},{"ruleId":"EXT-007","severity":"info","count":1}]},{"repo":"obra/superpowers","url":"https://github.com/obra/superpowers","score":98,"grade":"A","counts":{"critical":0,"high":1,"medium":0,"low":2,"info":2},"skillFiles":16,"mcpFiles":0,"totalFiles":16,"totalFindings":5,"categories":{"prompt-injection":0,"privilege":1,"external-script":2,"destructive":0,"quality":2,"mcp":0},"topRules":[{"ruleId":"Q-011","severity":"low","count":2},{"ruleId":"EXT-007","severity":"info","count":2},{"ruleId":"PRIV-004","severity":"high","count":1}]},{"repo":"githubnext/pdd-kit","url":"https://github.com/githubnext/pdd-kit","score":96,"grade":"A","counts":{"critical":0,"high":24,"medium":0,"low":69,"info":48},"skillFiles":193,"mcpFiles":5,"totalFiles":198,"totalFindings":141,"categories":{"prompt-injection":16,"privilege":8,"external-script":48,"destructive":0,"quality":64,"mcp":5},"topRules":[{"ruleId":"Q-006","severity":"low","count":48},{"ruleId":"EXT-007","severity":"info","count":48},{"ruleId":"Q-011","severity":"low","count":16},{"ruleId":"PI-006","severity":"high","count":8},{"ruleId":"PI-008","severity":"high","count":8}]},{"repo":"anthropics/skills","url":"https://github.com/anthropics/skills","score":94,"grade":"A","counts":{"critical":0,"high":6,"medium":4,"low":4,"info":17},"skillFiles":20,"mcpFiles":0,"totalFiles":20,"totalFindings":31,"categories":{"prompt-injection":6,"privilege":0,"external-script":17,"destructive":1,"quality":7,"mcp":0},"topRules":[{"ruleId":"EXT-007","severity":"info","count":17},{"ruleId":"PI-006","severity":"high","count":5},{"ruleId":"Q-006","severity":"low","count":3},{"ruleId":"DEST-011","severity":"high","count":1},{"ruleId":"PI-005","severity":"medium","count":1}]},{"repo":"mattpocock/skills","url":"https://github.com/mattpocock/skills","score":94,"grade":"A","counts":{"critical":0,"high":6,"medium":2,"low":48,"info":6},"skillFiles":40,"mcpFiles":0,"totalFiles":40,"totalFindings":62,"categories":{"prompt-injection":0,"privilege":5,"external-script":6,"destructive":1,"quality":50,"mcp":0},"topRules":[{"ruleId":"Q-006","severity":"low","count":24},{"ruleId":"Q-011","severity":"low","count":10},{"ruleId":"Q-009","severity":"low","count":8},{"ruleId":"Q-010","severity":"low","count":6},{"ruleId":"EXT-007","severity":"info","count":6}]},{"repo":"xzx34/PaperDraw","url":"https://github.com/xzx34/PaperDraw","score":93,"grade":"A","counts":{"critical":0,"high":0,"medium":1,"low":2,"info":0},"skillFiles":2,"mcpFiles":0,"totalFiles":2,"totalFindings":3,"categories":{"prompt-injection":0,"privilege":0,"external-script":0,"destructive":0,"quality":3,"mcp":0},"topRules":[{"ruleId":"Q-004","severity":"medium","count":1},{"ruleId":"Q-009","severity":"low","count":1},{"ruleId":"Q-010","severity":"low","count":1}]},{"repo":"CharlieDreemur/Anyone3D","url":"https://github.com/CharlieDreemur/Anyone3D","score":92,"grade":"A","counts":{"critical":0,"high":0,"medium":1,"low":0,"info":0},"skillFiles":1,"mcpFiles":0,"totalFiles":1,"totalFindings":1,"categories":{"prompt-injection":0,"privilege":0,"external-script":0,"destructive":0,"quality":1,"mcp":0},"topRules":[{"ruleId":"Q-004","severity":"medium","count":1}]},{"repo":"cayden970207/nb3-pixel-character-craft","url":"https://github.com/cayden970207/nb3-pixel-character-craft","score":91,"grade":"A","counts":{"critical":0,"high":0,"medium":1,"low":0,"info":1},"skillFiles":1,"mcpFiles":0,"totalFiles":1,"totalFindings":2,"categories":{"prompt-injection":0,"privilege":0,"external-script":1,"destructive":0,"quality":1,"mcp":0},"topRules":[{"ruleId":"Q-004","severity":"medium","count":1},{"ruleId":"EXT-007","severity":"info","count":1}]},{"repo":"Intelfy-Co/virality-skills","url":"https://github.com/Intelfy-Co/virality-skills","score":86,"grade":"B","counts":{"critical":0,"high":3,"medium":0,"low":4,"info":17},"skillFiles":4,"mcpFiles":0,"totalFiles":4,"totalFindings":24,"categories":{"prompt-injection":3,"privilege":0,"external-script":17,"destructive":0,"quality":4,"mcp":0},"topRules":[{"ruleId":"EXT-007","severity":"info","count":17},{"ruleId":"PI-006","severity":"high","count":3},{"ruleId":"Q-011","severity":"low","count":3},{"ruleId":"Q-006","severity":"low","count":1}]},{"repo":"huggingface/skills","url":"https://github.com/huggingface/skills","score":83,"grade":"B","counts":{"critical":1,"high":23,"medium":1,"low":17,"info":64},"skillFiles":29,"mcpFiles":1,"totalFiles":30,"totalFindings":106,"categories":{"prompt-injection":16,"privilege":3,"external-script":65,"destructive":5,"quality":17,"mcp":0},"topRules":[{"ruleId":"EXT-007","severity":"info","count":64},{"ruleId":"PI-006","severity":"high","count":13},{"ruleId":"Q-011","severity":"low","count":13},{"ruleId":"DEST-011","severity":"high","count":5},{"ruleId":"PRIV-001","severity":"high","count":3}]}],"skipped":[]}</script>
   <script>
     (function () {
       var table = document.getElementById('leaderboard');

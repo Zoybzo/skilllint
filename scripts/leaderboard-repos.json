@@ -1,12 +1,47 @@
 [
-  { "repo": "anthropics/skills" },
-  { "repo": "obra/superpowers" },
-  { "repo": "addyosmani/agent-skills" },
-  { "repo": "remotion-dev/skills" },
-  { "repo": "apify/agent-skills" },
-  { "repo": "tmchow/agent-skills" },
-  { "repo": "alexex1993/mcu-skills" },
-  { "repo": "ZeeMaicee/project-blueprint" },
-  { "repo": "Lethe044/agentskill-kit" },
-  { "repo": "attaxr/skill-studio" }
+  {
+    "repo": "TiElixir/blender-anything"
+  },
+  {
+    "repo": "cayden970207/nb3-pixel-character-craft"
+  },
+  {
+    "repo": "xzx34/PaperDraw"
+  },
+  {
+    "repo": "xikhar/pixelcore"
+  },
+  {
+    "repo": "Intelfy-Co/virality-skills"
+  },
+  {
+    "repo": "facebookresearch/code-proof"
+  },
+  {
+    "repo": "CharlieDreemur/Anyone3D"
+  },
+  {
+    "repo": "agnogad/ohmyrust"
+  },
+  {
+    "repo": "githubnext/pdd-kit"
+  },
+  {
+    "repo": "bharinosha/stock-research"
+  },
+  {
+    "repo": "mattpocock/skills"
+  },
+  {
+    "repo": "obra/superpowers"
+  },
+  {
+    "repo": "anthropics/skills"
+  },
+  {
+    "repo": "huggingface/skills"
+  },
+  {
+    "repo": "ndragun92/gamedev-craft"
+  }
 ]

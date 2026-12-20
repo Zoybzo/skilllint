@@ -21,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { VERSION } from '../src/version.js';
 import { DEFAULT_EXCLUDES, discoverFiles } from '../src/scanner.js';
 import { scanFile } from '../src/engine.js';
+import { isMcpConfigPath } from '../src/mcp.js';
 import { averageScore, countBySeverity, gradeFor } from '../src/scoring.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -31,7 +32,10 @@ const CLONE_TIMEOUT_MS = 180_000;
 const API_TIMEOUT_MS = 30_000;
 const API_CONCURRENCY = 8;
 const REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-const TARGET_NAMES = new Set(['SKILL.md', 'AGENTS.md']);
+const SKILL_TARGET_NAMES = new Set(['SKILL.md', 'AGENTS.md']);
+const MCP_TARGET_NAMES = new Set(['.mcp.json', 'mcp.json', 'mcp_config.json', 'claude_desktop_config.json']);
+const TARGET_NAMES = new Set([...SKILL_TARGET_NAMES, ...MCP_TARGET_NAMES]);
+const SEVERITY_ORDER = ['critical', 'high', 'medium', 'low', 'info'];
 
 export function normalizeRepoEntries(raw) {
   if (!Array.isArray(raw)) throw new Error('leaderboard-repos.json must contain an array');
@@ -187,19 +191,48 @@ function cloneRepo(entry, tempRoot) {
 function scanRepo(entry, dir) {
   const files = discoverFiles([dir], { cwd: dir });
   if (files.length === 0) {
-    return { skipped: 'no SKILL.md or AGENTS.md files found' };
+    return { skipped: 'no SKILL.md, AGENTS.md, or MCP config files found' };
   }
   const results = files.map((file) => scanFile(file.absPath, { displayPath: file.displayPath }));
+  const mcpFiles = files.filter((file) => isMcpConfigPath(file.displayPath)).length;
+  const skillFiles = results.length - mcpFiles;
   const findings = results.flatMap((result) => result.findings);
   const score = averageScore(results.map((result) => result.score));
+  const categories = {
+    'prompt-injection': 0,
+    privilege: 0,
+    'external-script': 0,
+    destructive: 0,
+    quality: 0,
+    mcp: 0,
+  };
+  const ruleCounts = new Map();
+  for (const finding of findings) {
+    if (finding.category in categories) categories[finding.category] += 1;
+    const current = ruleCounts.get(finding.ruleId) || { ruleId: finding.ruleId, severity: finding.severity, count: 0 };
+    current.count += 1;
+    ruleCounts.set(finding.ruleId, current);
+  }
+  const topRules = [...ruleCounts.values()]
+    .sort((a, b) => {
+      if (b.count !== a.count) return b.count - a.count;
+      const sev = SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity);
+      if (sev !== 0) return sev;
+      return a.ruleId < b.ruleId ? -1 : a.ruleId > b.ruleId ? 1 : 0;
+    })
+    .slice(0, 5);
   return {
     repo: entry.repo,
     url: entry.url,
     score,
     grade: gradeFor(score),
     counts: countBySeverity(findings),
-    skillFiles: results.length,
+    skillFiles,
+    mcpFiles,
+    totalFiles: results.length,
     totalFindings: findings.length,
+    categories,
+    topRules,
   };
 }
 
@@ -218,7 +251,7 @@ export async function buildLeaderboardData(entries, options = {}) {
           const downloaded = await downloadViaApi(entry, token, tempRoot);
           dir = downloaded.dir;
           if (downloaded.empty) {
-            skipped.push({ repo: entry.repo, reason: 'no SKILL.md or AGENTS.md files found' });
+            skipped.push({ repo: entry.repo, reason: 'no SKILL.md, AGENTS.md, or MCP config files found' });
             log('  skipped: no SKILL.md or AGENTS.md files found');
             continue;
           }
@@ -265,6 +298,14 @@ export async function buildLeaderboardData(entries, options = {}) {
   };
 }
 
+function formatTopRules(topRules) {
+  if (!Array.isArray(topRules) || topRules.length === 0) return '';
+  return topRules
+    .slice(0, 4)
+    .map((rule) => `${rule.ruleId} (${rule.count})`)
+    .join(', ');
+}
+
 export function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -279,7 +320,7 @@ export function renderHtml(data) {
   const rows = data.repos
     .map((entry, index) => {
       const counts = entry.counts;
-      return `        <tr data-search="${escapeHtml(entry.repo.toLowerCase())}" data-score="${entry.score}" data-grade="${escapeHtml(entry.grade)}" data-high="${counts.high}" data-files="${entry.skillFiles}">
+      return `        <tr data-search="${escapeHtml(entry.repo.toLowerCase())}" data-score="${entry.score}" data-grade="${escapeHtml(entry.grade)}" data-high="${counts.high}" data-files="${entry.totalFiles ?? entry.skillFiles}" data-mcp="${entry.mcpFiles ?? 0}">
           <td class="rank">${index + 1}</td>
           <td class="repo"><a href="${escapeHtml(entry.url)}" rel="noopener noreferrer">${escapeHtml(entry.repo)}</a></td>
           <td class="num score">${entry.score}</td>
@@ -290,6 +331,8 @@ export function renderHtml(data) {
           <td class="num">${counts.low}</td>
           <td class="num">${counts.info}</td>
           <td class="num">${entry.skillFiles}</td>
+          <td class="num">${entry.mcpFiles ?? 0}</td>
+          <td class="rules">${escapeHtml(formatTopRules(entry.topRules))}</td>
         </tr>`;
     })
     .join('\n');
@@ -406,7 +449,7 @@ ${data.skipped
       <h1>skilllint Leaderboard</h1>
       <p>Real public repositories of Agent Skills, scored by <a href="https://github.com/Zoybzo/skilllint">skilllint</a>.</p>
       <p class="meta">Generated <time datetime="${generated}">${generated}</time> &middot; 由 skilllint 自动生成 &middot; Generated automatically by skilllint v${escapeHtml(data.version)} <span class="badge">${data.repos.length} scanned &middot; ${data.skipped.length} skipped</span></p>
-      <p class="meta">Each repository's skill files are fetched into a temporary directory (via the GitHub API or a shallow clone) and every SKILL.md / AGENTS.md is scanned. The score is the rounded average of the per-file scores (0&ndash;100); click a column heading to sort and type to filter.</p>
+      <p class="meta">Each repository's skill and MCP files are fetched into a temporary directory (via the GitHub API or a shallow clone) and every SKILL.md, AGENTS.md, and supported MCP config is scanned. The score is the rounded average of the per-file scores (0&ndash;100); click a column heading to sort and type to filter.</p>
     </header>
 
     <section class="card" aria-label="Leaderboard">
@@ -428,6 +471,8 @@ ${data.skipped
             <th class="sortable num" data-sort="low" aria-sort="none">Low</th>
             <th class="sortable num" data-sort="info" aria-sort="none">Info</th>
             <th class="sortable num" data-sort="files" aria-sort="none">Skill files</th>
+            <th class="sortable num" data-sort="mcp" aria-sort="none">MCP files</th>
+            <th>Top rules</th>
           </tr>
         </thead>
         <tbody>
