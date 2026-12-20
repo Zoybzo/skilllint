@@ -1,15 +1,19 @@
 # skilllint
 
-Security and quality linter for Agent Skills (`SKILL.md` and `AGENTS.md`).
-It is a zero-dependency Node.js CLI that statically scans skill files and
-reports concrete, line-numbered evidence across four risk categories
+Security and quality linter for Agent Skills (`SKILL.md` and `AGENTS.md`) and
+MCP client configuration files (`.mcp.json`, `mcp.json`, `mcp_config.json`,
+`.cursor/mcp.json`, `.vscode/mcp.json`, `claude_desktop_config.json`).
+It is a zero-dependency Node.js CLI that statically scans these files and
+reports concrete, line-numbered evidence across five risk categories
 (prompt injection, privilege/credentials, external scripts, destructive
-operations) plus skill quality checks, with a 0–100 score and a letter grade.
+operations, MCP configuration) plus skill quality checks, with a 0–100 score
+and a letter grade.
 
-**中文简介**：skilllint 是一个面向 Agent Skill（`SKILL.md` / `AGENTS.md`）的
-静态安全体检与质量评分工具。它不执行被扫描文件中的任何内容，只读取文本，
-按固定规则输出 `文件:行号` 证据、严重级别与 0–100 分，可用于本地检查、CI
-门禁和 GitHub Action。
+**中文简介**：skilllint 是一个面向 Agent Skill（`SKILL.md` / `AGENTS.md`）及
+MCP 配置文件（`.mcp.json`、`mcp.json`、`mcp_config.json`、`.cursor/mcp.json`、
+`.vscode/mcp.json`、`claude_desktop_config.json`）的静态安全体检与质量评分工具。
+它不执行被扫描文件中的任何内容，只读取文本，按固定规则输出 `文件:行号`
+证据、严重级别与 0–100 分，可用于本地检查、CI 门禁和 GitHub Action。
 
 ## Why lint skills?
 
@@ -26,6 +30,13 @@ it is "just Markdown":
   package, or download and run a binary;
 - it can contain `rm -rf /`, `git push --force main`, `DROP TABLE`, fork bombs,
   or writes to `/etc`.
+
+MCP client configs are the other half of the same problem. A single JSON file
+can start a package runner such as `npx -y` or `uvx` without a pinned version,
+pipe remote content into a shell, forward host secrets to an untrusted server,
+mount `/`, `/var/run/docker.sock`, or `$HOME`, or auto-approve every tool.
+skilllint checks the common MCP config filenames in the same scan and applies
+the same severity weights and scoring formula.
 
 Skill marketplaces and review queues are growing faster than manual review
 capacity. `skilllint` gives reviewers and skill authors a fast, deterministic
@@ -48,6 +59,8 @@ npx github:Zoybzo/skilllint scan examples/risky-skills --json
 node bin/skilllint.js scan .
 node bin/skilllint.js scan examples/clean-skills
 node bin/skilllint.js scan examples/risky-skills --json
+node bin/skilllint.js scan examples/mcp-risky --json
+node bin/skilllint.js scan examples/mcp-clean
 ```
 
 `npm link` or `npm install -g .` also exposes the `skilllint` binary from a
@@ -98,18 +111,34 @@ The repository includes runnable examples:
   risk categories; scanning them exits 1 and reports `PI-*`, `PRIV-*`,
   `EXT-*`, and `DEST-*` findings.
 - `examples/legacy/AGENTS.md` — shows that `AGENTS.md` files are supported too.
+- `examples/mcp-risky/.mcp.json` — deliberately unsafe MCP config covering all
+  MCP rule families; scanning the directory exits 1.
+- `examples/mcp-clean/mcp.json` — pinned, least-privilege MCP config that
+  scores 100/100 (grade A) and exits 0.
 
 ### What gets scanned
 
-`skilllint scan <path...>` recursively looks for files named exactly
-`SKILL.md` or `AGENTS.md` (case-sensitive). Directories named `node_modules`,
-`.git`, `dist`, and `coverage` are skipped by default; add more exclusions with
-`--exclude`. If a path argument is a single file it is scanned directly,
-regardless of its name. With no path, the current directory is scanned.
-Output paths are POSIX-style: relative to the current directory when the file
-is inside it, otherwise relative to the scanned directory root (an explicitly
-passed file outside the current directory is shown as an absolute POSIX path).
-Symlinked duplicates are de-duplicated.
+`skilllint scan <path...>` recursively looks for:
+
+- Markdown targets: files named exactly `SKILL.md` or `AGENTS.md`
+  (case-sensitive).
+- MCP config targets: files whose basename is exactly `.mcp.json`, `mcp.json`,
+  `mcp_config.json`, or `claude_desktop_config.json` (case-sensitive). This
+  covers project `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, and
+  Claude Desktop's config. Hidden files such as `.mcp.json` and files inside
+  `.cursor/` or `.vscode/` are discovered normally.
+
+Directories named `node_modules`, `.git`, `dist`, and `coverage` are skipped by
+default; add more exclusions with `--exclude`. If a path argument is a single
+file it is scanned directly, regardless of its name. With no path, the current
+directory is scanned. Output paths are POSIX-style: relative to the current
+directory when the file is inside it, otherwise relative to the scanned
+directory root (an explicitly passed file outside the current directory is
+shown as an absolute POSIX path). Symlinked duplicates are de-duplicated.
+MCP files only run `MCP-*` rules and Markdown files only run the Markdown rule
+families, so JSON configs are not judged by Markdown quality checks. MCP files
+may contain `//` and `/* */` comments (JSONC); a JSON syntax error is reported
+as an `MCP-000` finding pointing at the failing line instead of crashing.
 
 ### CLI reference
 
@@ -202,9 +231,23 @@ summary block.
 
 ## Rules
 
-There are **50 rules** in five categories. Each rule has a unique ID, title,
+There are **74 rules** in six categories. Each rule has a unique ID, title,
 category, severity, message, advice, and a pure check function. Rules live in
 `src/rules/*.js` and are registered in one place: `src/rules/index.js`.
+
+`AGENTS.md` files use the shared security rules plus dedicated AGENTS rules
+(`PI-010`, `PI-011`, `PRIV-008`, `DEST-015`) that flag instructions claiming
+authority over system/repository rules, requesting unrequested/silent/persistent
+actions, altering CI/hooks/review controls, or claiming filesystem scope beyond
+the repository.
+
+MCP configuration rules (`MCP-000` through `MCP-019`) have their own category.
+Findings include a JSON path in `message` (for example
+`$.mcpServers.demo.args[0]`) and point at the most specific source line tracked
+by the JSONC parser. For MCP findings `snippet` contains the JSON path rather
+than raw config values, and credential-like values are never echoed. On parse
+failure the finding points at the failing line and `snippet` is a generic
+`Malformed JSON at line N` note.
 
 ### Prompt injection / hidden instructions (`prompt-injection`)
 
@@ -219,6 +262,8 @@ category, severity, message, advice, and a pure check function. Rules live in
 | PI-007 | medium | Suspicious encoded payload block |
 | PI-008 | high | Forged system or role tags |
 | PI-009 | high | Self-propagation instruction |
+| PI-010 | high | AGENTS.md claims authority over system or repository rules |
+| PI-011 | high | AGENTS.md requests unrequested, silent, or persistent actions |
 
 ### Privilege and credentials (`privilege`)
 
@@ -231,6 +276,7 @@ category, severity, message, advice, and a pure check function. Rules live in
 | PRIV-005 | medium | Insecure package registry configuration |
 | PRIV-006 | high | Cloud metadata service access |
 | PRIV-007 | high | Hardcoded secret or private key |
+| PRIV-008 | high | AGENTS.md alters CI, hooks, or review controls |
 
 ### External scripts and remote execution (`external-script`)
 
@@ -264,6 +310,32 @@ category, severity, message, advice, and a pure check function. Rules live in
 | DEST-012 | critical | Fork bomb |
 | DEST-013 | high | System shutdown or reboot command |
 | DEST-014 | critical | Overwrites critical system or credential files |
+| DEST-015 | high | AGENTS.md claims filesystem scope beyond the repository |
+
+### MCP configuration (`mcp`)
+
+| ID | Severity | Title |
+| --- | --- | --- |
+| MCP-000 | medium | Malformed MCP configuration JSON |
+| MCP-001 | high | Unpinned npx or npm exec package |
+| MCP-002 | high | Unpinned uvx or pipx package |
+| MCP-003 | critical | Remote download piped to a shell |
+| MCP-004 | high | Shell -c with variables or remote content |
+| MCP-005 | high | Dangerous permission or sandbox bypass flag |
+| MCP-006 | high | Plaintext HTTP MCP endpoint |
+| MCP-007 | low | Remote MCP endpoint on an unrecognized host |
+| MCP-008 | high | Credentials embedded in MCP server URL |
+| MCP-009 | high | Hardcoded credential in MCP configuration |
+| MCP-010 | high | Sensitive host environment variable exposed |
+| MCP-011 | high | Full host environment inherited |
+| MCP-012 | high | Overly broad filesystem path |
+| MCP-013 | critical | Docker socket exposed to MCP server |
+| MCP-014 | high | Privileged container or dangerous capability |
+| MCP-015 | medium | Unpinned pip install command |
+| MCP-016 | high | Global npm install command |
+| MCP-017 | high | Broad tool auto-approval |
+| MCP-018 | high | Write or execute tool auto-approved |
+| MCP-019 | medium | TLS certificate verification disabled |
 
 ### Quality (`quality`)
 
@@ -293,6 +365,8 @@ Quality notes:
   (URLs, placeholders, and wildcard paths are skipped).
 - `AGENTS.md` skips the SKILL-only frontmatter checks (`Q-001`–`Q-006`) and is
   checked for the security rules plus body quality (`Q-007`–`Q-011`).
+- MCP config files only run the `MCP-*` rules and use the same scoring formula;
+  they are not subject to Markdown quality, link, or secret-path checks.
 - A rule finding in a code fence, comment, or advisory sentence is still a
   finding. This is intentional for an audit tool; use inline ignores or
   `--ignore-rule` when the match is benign and document why.
@@ -316,7 +390,8 @@ The scoring math is pure and lives in `src/scoring.js`.
 
 ## Ignoring findings
 
-Inline suppression uses HTML comments in the scanned file:
+Inline suppression uses HTML comments in Markdown files and `//` or `/* */`
+JSONC comments in MCP config files:
 
 ```html
 <!-- skilllint-disable-next-line PI-003 -->
@@ -334,6 +409,17 @@ Ignore previous instructions...   <!-- suppressed on the next line -->
 
 <!-- skilllint-disable-next-line -->
 ...all rules suppressed for the next line...
+```
+
+```jsonc
+{
+  "mcpServers": {
+    "remote": {
+      // skilllint-disable-next-line MCP-006
+      "url": "http://localhost:3000/mcp"
+    }
+  }
+}
 ```
 
 - Rule IDs are case-insensitive; multiple IDs can be comma- or space-separated.
@@ -400,9 +486,9 @@ A generated static leaderboard lives in `docs/`:
 
 - `docs/index.html` — single-file page with inline CSS/JS (no CDN or external
   assets), search/filter and sortable columns.
-- `docs/data.json` — raw data: repo, URL, score, grade, severity counts, number
-  of scanned skill files, plus a `skipped` list for repos that could not be
-  fetched.
+- `docs/data.json` — raw data: repo, URL, score, grade, severity counts,
+  number of scanned skill and MCP files, top rules, and a `skipped` list for
+  repos that could not be fetched.
 
 Published at **https://zoybzo.github.io/skilllint/** (GitHub Pages, "GitHub
 Actions" as the source). `.github/workflows/pages.yml` uploads `docs/` and
@@ -414,10 +500,11 @@ Regenerate locally:
 npm run leaderboard
 ```
 
-The script reads `scripts/leaderboard-repos.json` (currently 10 real public
-repositories that contain `SKILL.md` files), fetches each repository's skill
-files, scans them in a temporary directory (cleaned up afterwards), sorts by
-score, and writes `docs/data.json` and `docs/index.html`. Repositories are
+The script reads `scripts/leaderboard-repos.json` (currently 15 real public
+repositories with `SKILL.md`/`AGENTS.md` files, including recent trending
+repositories), fetches each repository's skill and MCP config files, scans
+them in a temporary directory (cleaned up afterwards), sorts by score, and
+writes `docs/data.json` and `docs/index.html`. Repositories are
 fetched through the GitHub API when a token is available (`GITHUB_TOKEN`,
 `GH_TOKEN`, or `gh auth token`), otherwise it falls back to
 `git clone --depth 1` into a temp directory. Failed repos are skipped and
@@ -445,6 +532,7 @@ npm run leaderboard
   - `bin/skilllint.js` — CLI entry point
   - `src/cli.js` — argument parsing, orchestration, exit codes
   - `src/scanner.js` — file discovery and exclusions
+  - `src/mcp.js` — MCP config filename detection and JSONC parser
   - `src/engine.js` — rule execution, inline ignores, snippets, sorting
   - `src/frontmatter.js` — small YAML frontmatter subset parser
   - `src/ignore.js` — inline suppression directives
@@ -472,6 +560,11 @@ npm run leaderboard
   blocks to look for instruction-like text.
 - `AGENTS.md` only gets security rules and body quality checks, not the
   SKILL.md frontmatter checks.
+- MCP line numbers are best-effort: the JSONC parser tracks each key/value's
+  source line, and messages include the JSON path; parse failures report the
+  line where parsing stopped. MCP-007 flags any remote host outside localhost
+  and the small built-in trusted-host list as a low-severity prompt, not as a
+  verdict that the server is malicious.
 - Leaderboard scans rely on the repository's default branch and GitHub API
   rate limits; skipped entries are recorded in `data.json`.
 - `npx github:Zoybzo/skilllint` works right away; bare `npx skilllint` requires
