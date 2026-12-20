@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseFrontmatter } from './frontmatter.js';
 import { parseIgnoreDirectives } from './ignore.js';
+import { isMcpConfigPath, parseMcpConfig } from './mcp.js';
 import { rules, validateRules } from './rules/index.js';
 import { compareSeverity, scoreFindings } from './scoring.js';
 import { truncate } from './rules/helpers.js';
@@ -20,6 +21,7 @@ export function toPosixPath(value) {
 }
 
 export function detectKind(filePath) {
+  if (isMcpConfigPath(filePath)) return 'mcp';
   const base = path.basename(filePath);
   if (base === 'SKILL.md') return 'skill';
   if (base === 'AGENTS.md') return 'agents';
@@ -81,15 +83,19 @@ export function lintContent(rawContent, options = {}) {
     frontmatter,
     body: frontmatter.body,
     bodyStartLine: frontmatter.bodyStartLine,
+    mcp: kind === 'mcp' ? parseMcpConfig(content) : null,
   };
 
-  const ignoreState = parseIgnoreDirectives(content);
+  const ignoreState = parseIgnoreDirectives(content, { json: kind === 'mcp' });
   const ignoreRules = normalizeIgnoreSet(options.ignoreRules);
   const findings = [];
   const seen = new Set();
 
   for (const rule of rules) {
     if (ignoreRules.has(rule.id)) continue;
+    // MCP configuration files only run MCP rules, and MCP rules only run on
+    // MCP configuration files. Other document kinds keep the legacy rules.
+    if (kind === 'mcp' ? rule.category !== 'mcp' : rule.category === 'mcp') continue;
     const rawFindings = rule.check(doc) || [];
     for (const raw of rawFindings) {
       if (!raw) continue;
@@ -103,13 +109,16 @@ export function lintContent(rawContent, options = {}) {
       const uniqueKey = `${ruleId}|${line}|${message}`;
       if (seen.has(uniqueKey)) continue;
       seen.add(uniqueKey);
+      const snippet = typeof raw.snippet === 'string'
+        ? makeSnippet(raw.snippet)
+        : makeSnippet(lines[line - 1] ?? '');
       findings.push({
         ruleId,
         title: rule.title,
         category: rule.category,
         severity,
         line,
-        snippet: makeSnippet(lines[line - 1] ?? ''),
+        snippet,
         message,
         advice: rule.advice,
       });

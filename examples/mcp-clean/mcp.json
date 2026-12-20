@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@1.2.3", "./workspace"],
+      "env": { "LOG_LEVEL": "info" }
+    },
+    "local-api": {
+      "type": "http",
+      "url": "https://mcp.github.com/v1",
+      "headers": { "Authorization": "Bearer ${GITHUB_TOKEN}" }
+    }
+  }
+}

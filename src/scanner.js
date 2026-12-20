@@ -1,9 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { toPosixPath } from './engine.js';
+import { MCP_CONFIG_BASENAMES } from './mcp.js';
 
 export const DEFAULT_EXCLUDES = ['node_modules', '.git', 'dist', 'coverage'];
 export const TARGET_FILENAMES = new Set(['SKILL.md', 'AGENTS.md']);
+export const MCP_TARGET_FILENAMES = MCP_CONFIG_BASENAMES;
+
+function isTargetFilename(name) {
+  return TARGET_FILENAMES.has(name) || MCP_CONFIG_BASENAMES.has(name);
+}
 
 export class SkilllintIOError extends Error {
   constructor(message) {
@@ -103,9 +109,9 @@ function candidatePaths(absPath, walkRoot, cwd) {
 }
 
 /**
- * Discover SKILL.md and AGENTS.md files under the given paths. Explicit files
- * are always scanned. Symlinks are followed, with real-path deduplication and
- * cycle protection.
+ * Discover SKILL.md, AGENTS.md, and common MCP configuration files under the
+ * given paths. Explicit files are always scanned. Symlinks are followed, with
+ * real-path deduplication and cycle protection.
  */
 export function discoverFiles(inputPaths, options = {}) {
   const cwd = path.resolve(options.cwd || process.cwd());
@@ -171,7 +177,7 @@ export function discoverFiles(inputPaths, options = {}) {
         if (visitedDirs.has(realDir)) continue;
         visitedDirs.add(realDir);
         walk(fullPath, walkRoot, rootAbs);
-      } else if (stats.isFile() && TARGET_FILENAMES.has(entry.name)) {
+      } else if (stats.isFile() && isTargetFilename(entry.name)) {
         const display = isInside(cwd, fullPath)
           ? path.relative(cwd, fullPath)
           : path.relative(rootAbs, fullPath);

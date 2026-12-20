@@ -25,30 +25,111 @@ function parseIds(rawText) {
   return { all: false, ids: new Set(tokens) };
 }
 
-export function parseIgnoreDirectives(content) {
+function jsonCommentEntries(content) {
+  const entries = [];
+  const directiveRe = /^\s*skilllint-(disable-next-line|disable-line|disable|enable)(?:\s+([\s\S]*?))?\s*$/;
+  let line = 1;
+  let i = 0;
+  while (i < content.length) {
+    const ch = content[i];
+    if (ch === '\n') {
+      line += 1;
+      i += 1;
+      continue;
+    }
+    if (ch === '"') {
+      i += 1;
+      while (i < content.length) {
+        const c = content[i];
+        if (c === '\\') {
+          if (content[i + 1] === '\n') line += 1;
+          i += 2;
+          continue;
+        }
+        if (c === '"') {
+          i += 1;
+          break;
+        }
+        if (c === '\n') line += 1;
+        i += 1;
+      }
+      continue;
+    }
+    if (ch === '/' && content[i + 1] === '/') {
+      const start = i;
+      let end = content.indexOf('\n', i);
+      if (end === -1) end = content.length;
+      const body = content.slice(start + 2, end);
+      const match = directiveRe.exec(body);
+      if (match) {
+        entries.push({ kind: match[1], rawIds: match[2], startLine: line, endLine: line });
+      }
+      i = end;
+      continue;
+    }
+    if (ch === '/' && content[i + 1] === '*') {
+      const start = i;
+      const startLine = line;
+      let end = content.indexOf('*/', i + 2);
+      if (end === -1) end = content.length;
+      else end += 2;
+      const rawBody = content.slice(start + 2, end).replace(/\*\/$/, '');
+      for (let k = start; k < end; k += 1) {
+        if (content[k] === '\n') line += 1;
+      }
+      const body = rawBody
+        .split(/\r?\n/)
+        .map((part) => part.replace(/^\s*\*?\s?/, '').trim())
+        .join(' ')
+        .trim();
+      const match = directiveRe.exec(body);
+      if (match) {
+        entries.push({ kind: match[1], rawIds: match[2], startLine, endLine: line });
+      }
+      i = end;
+      continue;
+    }
+    i += 1;
+  }
+  return entries;
+}
+
+export function parseIgnoreDirectives(content, options = {}) {
   const lineCount = content.split(/\r?\n/).length;
   const lineOnly = new Map();
   const blockEvents = new Map();
 
-  DIRECTIVE_RE.lastIndex = 0;
-  let match;
-  while ((match = DIRECTIVE_RE.exec(content)) !== null) {
-    const kind = match[1];
-    const { all, ids } = parseIds(match[2]);
-    const startLine = lineNumberAt(content, match.index);
-    const endLine = lineNumberAt(content, match.index + match[0].length - 1);
-    const entry = { all, ids };
+  let entries = [];
+  if (options.json) {
+    entries = jsonCommentEntries(content);
+  } else {
+    DIRECTIVE_RE.lastIndex = 0;
+    let match;
+    while ((match = DIRECTIVE_RE.exec(content)) !== null) {
+      entries.push({
+        kind: match[1],
+        rawIds: match[2],
+        startLine: lineNumberAt(content, match.index),
+        endLine: lineNumberAt(content, match.index + match[0].length - 1),
+      });
+    }
+  }
+
+  for (const entry of entries) {
+    const { kind, startLine, endLine } = entry;
+    const { all, ids } = parseIds(entry.rawIds);
+    const state = { all, ids };
 
     if (kind === 'disable-next-line') {
       const target = endLine + 1;
       if (!lineOnly.has(target)) lineOnly.set(target, []);
-      lineOnly.get(target).push(entry);
+      lineOnly.get(target).push(state);
     } else if (kind === 'disable-line') {
       if (!lineOnly.has(startLine)) lineOnly.set(startLine, []);
-      lineOnly.get(startLine).push(entry);
+      lineOnly.get(startLine).push(state);
     } else {
       if (!blockEvents.has(startLine)) blockEvents.set(startLine, []);
-      blockEvents.get(startLine).push({ kind, ...entry });
+      blockEvents.get(startLine).push({ kind, ...state });
     }
   }
 

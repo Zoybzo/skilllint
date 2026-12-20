@@ -3,6 +3,7 @@ import { privilegeRules } from './privilege.js';
 import { externalScriptRules } from './external-script.js';
 import { destructiveRules } from './destructive.js';
 import { qualityRules } from './quality.js';
+import { mcpRules } from './mcp.js';
 
 export const CATEGORIES = [
   'prompt-injection',
@@ -10,6 +11,7 @@ export const CATEGORIES = [
   'external-script',
   'destructive',
   'quality',
+  'mcp',
 ];
 
 export const rules = [
@@ -18,6 +20,7 @@ export const rules = [
   ...externalScriptRules,
   ...destructiveRules,
   ...qualityRules,
+  ...mcpRules,
 ];
 
 export const ruleById = new Map(rules.map((rule) => [rule.id, rule]));

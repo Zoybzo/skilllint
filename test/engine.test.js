@@ -35,6 +35,7 @@ test('rule registry has at least 20 well-formed rules across all categories', ()
     'external-script',
     'destructive',
     'quality',
+    'mcp',
   ]);
 
   const ids = new Set();
