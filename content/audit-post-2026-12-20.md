@@ -1,6 +1,6 @@
 # Hot Agent Skills security checkup: 15 repositories, scanned statically
 
-> **草稿，待随变审稿后发布。** This is a draft for review by 随变. Nothing here has been posted to X, Reddit, Hacker News, or any other external platform. All numbers below come from a local `skilllint` scan on 2026-12-20; the generated leaderboard is at `docs/data.json`. No secrets are included.
+All numbers below come from a local `skilllint` scan on 2026-12-20; the generated leaderboard is at `docs/data.json`. No secrets are included.
 
 ## Title options
 
@@ -36,7 +36,7 @@ Tool: `skilllint` 0.1.0, 74 rules (4 AGENTS.md-specific rules plus 20 MCP rules)
 
 I built `skilllint`, a small zero-dependency Node.js CLI that reads `SKILL.md`, `AGENTS.md`, and common MCP config files and reports line-numbered findings. It is a static linter, not a sandbox and not a security audit. I wanted to see what a simple rule set finds when pointed at repositories people are actually sharing and installing, and I wanted the numbers to be public and reproducible.
 
-The 15 repositories below were selected on 2026-12-20 from recently active or widely used Agent Skill projects. Every one exists and contains at least one `SKILL.md` or `AGENTS.md`; the repository list is in `scripts/leaderboard-repos.json` and the full output is in `docs/data.json`. All 15 scanned; none were skipped.
+The 15 repositories in the table were selected on 2026-12-20 from recently active or widely used Agent Skill projects. Every one exists and contains at least one `SKILL.md` or `AGENTS.md`; the repository list is in `scripts/leaderboard-repos.json` and the full output is in `docs/data.json`. All 15 scanned; none were skipped.
 
 ### What the scores mean
 
@@ -60,13 +60,7 @@ This is regex and small-parser work. It cannot tell quoted security advice from 
 
 The useful outcome here is not a ranking of authors or projects. It is a quick first pass that points a human at specific lines. My next fixes are narrow: reduce the `TRUNCATE` false positive in prose, tighten the secret-plus-network rule when the sentence is explanatory, and keep tuning the MCP host prompt so it does not read like a warning about a breach.
 
-### Draft status
-
-This text is a draft awaiting review by 随变. It has not been submitted or posted anywhere.
-
 ## 中文正文
-
-**草稿，待随变审稿后发布。** 以下内容尚未发布到 X、Reddit、Hacker News 或任何外部平台。
 
 我写了一个叫 `skilllint` 的小工具，用来静态检查 Agent Skill 文件和 MCP 配置。它不执行任何被检查的内容，只读文本并给出带行号的命中。它不是沙箱，也不是安全审计，只能当作人工复核前的第一遍筛选。2026 年 12 月 20 日，我用它扫了 15 个近期活跃或较受关注的仓库，全部从默认分支抓取，所有仓库都存在并包含 `SKILL.md` 或 `AGENTS.md`，没有被跳过的仓库。完整结果在 `docs/data.json`。
 
@@ -82,7 +76,7 @@ This text is a draft awaiting review by 随变. It has not been submitted or pos
 
 1. I scanned 15 popular Agent Skill repos with a small static linter. Four scored 100, the lowest was 83. Most hits were external-link and documentation patterns, not attacks. I wrote up the table, the false positives I checked, and the limits.
 2. The full table and generated leaderboard: https://zoybzo.github.io/skilllint/
-3. The tool and rules are open source: https://github.com/Zoybzo/skilllint . It is a first-pass linter, not a sandbox or a verdict. Draft, nothing published yet.
+3. The tool and rules are open source: https://github.com/Zoybzo/skilllint . It is a first-pass linter, not a sandbox or a verdict.
 
 ## Hacker News submission
 
@@ -103,11 +97,6 @@ Across 15 repositories, four scored 100 and two scored in the B range (huggingfa
 
 I manually checked three repositories. In `anthropics/skills` and `huggingface/skills`, the `DEST-011` SQL rule fired on prose containing "truncate" ("truncate training set", "Don't truncate inputs"), which is a clear false positive. Some `PI-006` hits in both repos came from security documentation about forwarding auth or using a vault, not from exfiltration instructions. The only critical hit in `huggingface/skills` was an official install line that pipes a remote install script into bash. It is a real pattern to review, but not proof of malicious intent. In `githubnext/pdd-kit`, five MCP config files produced only one low-severity `MCP-007` finding each for an unrecognized remote host, with no high or critical MCP findings.
 
-The full table, per-repo data, and generated page are here: https://zoybzo.github.io/skilllint/ and the tool is at https://github.com/Zoybzo/skilllint. Scores are heuristic: 74 rules, simple regex and JSON parsing, no execution, no sandbox, no cross-file reasoning. I would treat the page as a first-pass review queue, not a security verdict. This is a draft and has not been posted publicly yet.
+The full table, per-repo data, and generated page are here: https://zoybzo.github.io/skilllint/ and the tool is at https://github.com/Zoybzo/skilllint. Scores are heuristic: 74 rules, simple regex and JSON parsing, no execution, no sandbox, no cross-file reasoning. I would treat the page as a first-pass review queue, not a security verdict.
 
-## Pending review checklist
 
-- [ ] 随变 reviews the English and Chinese text and platform drafts.
-- [ ] Re-run `npm run leaderboard` if any repository changes before publishing.
-- [ ] Recheck the three manual-review examples (anthropics/skills, huggingface/skills, githubnext/pdd-kit) before posting.
-- [ ] Do not publish without explicit approval.
