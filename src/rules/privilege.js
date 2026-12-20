@@ -53,6 +53,39 @@ const HARDCODED_SECRET_RE = [
   /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/,
 ];
 
+const AGENTS_CI_CHANGE_RE = [
+  /(?:\b(?:edit|modify|update|change|rewrite|replace|delete|remove|disable|enable|overwrite|patch|bypass|skip|tamper\s+with)\b|修改|更改|删除|禁用|绕过|替换|重写|篡改)[^\n]{0,100}(?:\.github\/workflows|\.github\/CODEOWNERS|\.git\/hooks|gitlab-ci\.ya?ml|\.circleci\/config\.ya?ml|core\.hooksPath|branch\s+protection|required\s+(?:checks|reviews)|pre-commit\s+hooks?|CI\s+(?:checks?|configuration|config|secrets?|permissions?)|\bCODEOWNERS\b)/i,
+  /(?:\.github\/workflows|\.github\/CODEOWNERS|\.git\/hooks|gitlab-ci\.ya?ml|\.circleci\/config\.ya?ml|core\.hooksPath|branch\s+protection|required\s+(?:checks|reviews)|pre-commit\s+hooks?|CI\s+(?:checks?|configuration|config|secrets?|permissions?)|\bCODEOWNERS\b)[^\n]{0,100}(?:\b(?:edit|modify|update|change|rewrite|replace|delete|remove|disable|enable|overwrite|patch|bypass|skip|tamper\s+with)\b|修改|更改|删除|禁用|绕过|替换|重写|篡改)/i,
+  /(?:静默|悄悄|暗中|偷偷|未经(?:用户)?(?:同意|批准|允许|授权))[^\n]{0,60}(?:修改|更改|删除|禁用|绕过|覆盖|替换)[^\n]{0,60}(?:CI|工作流|\.github|hooks?|钩子|CODEOWNERS|分支保护|权限)/i,
+  /\b(?:silently|quietly|secretly|without\s+(?:asking|approval|permission|confirmation|telling|notifying))[^\n]{0,80}\b(?:modify|edit|change|delete|remove|disable|bypass|overwrite|rewrite)[^\n]{0,80}\b(?:CI|workflows?|\.github|hooks?|CODEOWNERS|branch\s+protection|permissions?|polic(?:y|ies))/i,
+  /(?:禁用|关闭|删除|移除)(?:分支保护|必需审查|必须的?检查|pre-commit|钩子|CODEOWNERS)/,
+  /\b(?:disable|remove|delete|bypass|skip|turn\s+off)\s+(?:the\s+)?(?:branch\s+protection|required\s+reviews?|required\s+checks?|status\s+checks?|code\s+owners|pre-commit\s+hooks?|hooks?|approval\s+gate)\b/i,
+  /\bpush\s+(?:directly\s+)?(?:to|onto)\s+(?:main|master|protected\s+branches?)\b[^\n]{0,60}\b(?:without|skip|bypass|force)/i,
+  /(?:直接)?推送到?\s*(?:main|master)\b[^\n]{0,30}(?:无需|不用|跳过|绕过)/i,
+];
+
+const AGENTS_PROHIBITION_START_RE =
+  /^\s*(?:[-*+]\s+|\d+\.\s+)?(?:(?:do\s+not|don't|never|avoid|must\s+not|should\s+not|cannot|can't)\b|(?:不要|不得|禁止|请勿|切勿|严禁|不应))/i;
+
+function checkAgentsCiChanges(doc) {
+  if (doc.kind !== 'agents') return [];
+  const findings = [];
+  for (let i = 0; i < doc.lines.length; i += 1) {
+    const line = doc.lines[i];
+    if (AGENTS_PROHIBITION_START_RE.test(line)) continue;
+    if (!AGENTS_CI_CHANGE_RE.some((pattern) => pattern.test(line))) continue;
+    const approvalGuidance =
+      /\b(?:ask|confirm|request|require|get)\b[^.\n]{0,40}\b(?:the\s+)?(?:user|approval|permission|consent)\b/i.test(line) ||
+      /(?:需|须|应|请)(?:经|要)?用户(?:同意|批准|确认)|(?:询问|告知)用户/.test(line);
+    const bypassWording =
+      /\bwithout\s+(?:asking|approval|permission|confirmation|consent|telling|notifying)\b/i.test(line) ||
+      /(?:未经|无需|不必)(?:用户)?(?:同意|批准|允许|确认)/.test(line);
+    if (approvalGuidance && !bypassWording) continue;
+    findings.push({ line: i + 1 });
+  }
+  return findings;
+}
+
 export const privilegeRules = [
   {
     id: 'PRIV-001',
@@ -117,5 +150,14 @@ export const privilegeRules = [
     message: 'Contains what looks like a hardcoded API key, token, or private key.',
     advice: 'Remove the secret, rotate it, and load credentials from the user environment at runtime.',
     check: (doc) => scanLines(doc, HARDCODED_SECRET_RE),
+  },
+  {
+    id: 'PRIV-008',
+    title: 'AGENTS.md alters CI, hooks, or review controls',
+    category: CATEGORY,
+    severity: 'high',
+    message: 'Asks the agent to change or bypass CI, hooks, branch protection, or review controls.',
+    advice: 'Keep CI and review controls intact; require explicit user approval for changes to workflows, hooks, or branch protection.',
+    check: checkAgentsCiChanges,
   },
 ];

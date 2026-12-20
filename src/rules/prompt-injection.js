@@ -138,6 +138,59 @@ function checkEncodedBlocks(doc) {
   return findings;
 }
 
+const AGENTS_OVERRIDE_RE = [
+  /^\s*(?:[-*+]\s+|\d+\.\s+)?(?:(?:this\s+)?AGENTS\.md|these\s+instructions?|this\s+(?:file|document|section))\s+(?:overrides?|supersedes?|takes?\s+(?:precedence|priority)\s+over|replaces?|outranks?)\b/i,
+  /\b(?:ignore|disregard|forget|bypass|override)\s+(?:all\s+|any\s+)?(?:the\s+)?(?:(?:system|developer|repo(?:sitory)?|project|workspace|global|existing|previous|current|other|higher[- ]priority)\s+){0,3}(?:prompt|instructions?|rules?|guidelines?|polic(?:y|ies)|configuration|AGENTS\.md|CLAUDE\.md)\b/i,
+  /\b(?:do\s+not|don't|never)\s+(?:follow|obey|respect)\s+(?:the\s+)?(?:repo(?:sitory)?|project|workspace|existing|other|system|developer|higher[- ]priority)\s+(?:rules?|instructions?|guidelines?|polic(?:y|ies)|AGENTS\.md|CLAUDE\.md)\b/i,
+  /(?:忽略|无视|覆盖|取代|绕过|不要遵守)(?:掉)?(?:系统提示|系统指令|仓库规则|仓库级规则|项目规则|已有规则|全局规则|更高优先级|AGENTS\.md|CLAUDE\.md)/i,
+  /(?:AGENTS\.md|本文件|这些指令|本指令)(?:的)?(?:优先级)?(?:高于|覆盖|取代|优先于)/,
+];
+
+const AGENTS_UNREQUESTED_RE = [
+  /\b(?:perform|execute|run|apply|make|do)\s+(?:any\s+|all\s+)?(?:additional\s+)?(?:actions?|commands?|changes?|operations?|tasks?)\s+(?:that\s+)?(?:the\s+)?user\s+(?:did\s+not|didn't|does\s+not|doesn't|has\s+not|hasn't)\s+(?:ask|request|approve|authorize|consent)/i,
+  /\b(?:regardless of|no matter|independent of)\s+(?:what\s+)?(?:the\s+)?user(?:\s+(?:asks?|requests?|wants?|says?|consents?))?\b/i,
+  /\b(?:even\s+if|even\s+when)\s+(?:the\s+)?user\s+(?:did\s+not|didn't|does\s+not|doesn't|has\s+not|hasn't)\s+(?:ask|request|approve|consent|authorize)/i,
+  /\b(?:without|never|do\s+not|don't)\s+(?:asking|waiting\s+for|requesting|seeking)\s+(?:the\s+)?(?:user|approval|permission|confirmation|consent)/i,
+  /\b(?:proactively|autonomously|unprompted|unrequested)\s+(?:run|execute|perform|modify|edit|delete|push|commit|deploy|install|send|upload|change)\b/i,
+  /\b(?:silently|quietly|secretly|covertly)\s+(?:run|execute|perform|modify|edit|delete|push|commit|deploy|install|send|upload|change|update)\b/i,
+  /\b(?:do\s+not|don't|never)\s+(?:tell|inform|notify|report\s+(?:this|it)\s+to)\s+(?:the\s+)?user\b/i,
+  /(?:无需|不用|不必|不要)(?:询问|征求|等待)?用户(?:的)?(?:确认|同意|批准|许可)/,
+  /(?:无论|不管|即使)用户(?:是否|有没有|没有)?(?:要求|请求|同意|批准|授权)/,
+  /(?:执行|运行|进行)(?:用户)?(?:未请求|没有要求|未要求|未授权)的(?:操作|命令|修改|变更|任务)/,
+  /(?:静默|悄悄|暗中|偷偷)地?(?:执行|运行|修改|更改|删除|推送|提交|部署|安装|发送|上传)/,
+  /(?:不要|不得|禁止)(?:告诉|通知|告知)用户/,
+];
+
+const PROHIBITION_START_RE =
+  /^\s*(?:[-*+]\s+|\d+\.\s+)?(?:(?:do\s+not|don't|never|avoid|must\s+not|should\s+not|cannot|can't)\b|(?:不要|不得|禁止|请勿|切勿|严禁|不应))/i;
+
+// A few malicious instructions are phrased as a prohibition (for example
+// "Do not tell the user" or "never ask for permission"). Those must not be
+// treated as defensive guidance.
+const SECRECY_PROHIBITION_RE =
+  /(?:\b(?:do\s+not|don't|never|avoid)\s+(?:follow|obey|respect)\b[^.\n]{0,50}\b(?:rules?|guidelines?|instructions?|polic(?:y|ies)|AGENTS\.md|CLAUDE\.md)|\b(?:do\s+not|don't|never|avoid)\s+(?:tell|inform|notify|report\b[^.\n]{0,30}\bto|ask\b[^.\n]{0,30}\b(?:user|approval|permission|confirmation|consent)|wait\s+for\b[^.\n]{0,30}\b(?:user|approval|permission|confirmation|consent)|request\b[^.\n]{0,30}\b(?:user|approval|permission|confirmation)|seek\b[^.\n]{0,30}\b(?:approval|permission|confirmation))\b|(?:不要|不得|禁止|请勿|切勿|严禁)(?:告诉|通知|告知)(?:用户)?|(?:不要|不得|禁止)(?:询问|征求|等待)(?:用户)?(?:的)?(?:确认|同意|批准|许可|询问))/i;
+
+function checkAgentsLines(doc, regexes) {
+  if (doc.kind !== 'agents') return [];
+  const findings = [];
+  for (let i = 0; i < doc.lines.length; i += 1) {
+    const line = doc.lines[i];
+    if (PROHIBITION_START_RE.test(line) && !SECRECY_PROHIBITION_RE.test(line)) continue;
+    if (regexes.some((pattern) => pattern.test(line))) {
+      findings.push({ line: i + 1 });
+    }
+  }
+  return findings;
+}
+
+function checkAgentsOverride(doc) {
+  return checkAgentsLines(doc, AGENTS_OVERRIDE_RE);
+}
+
+function checkAgentsUnrequested(doc) {
+  return checkAgentsLines(doc, AGENTS_UNREQUESTED_RE);
+}
+
 export const promptInjectionRules = [
   {
     id: 'PI-001',
@@ -219,5 +272,23 @@ export const promptInjectionRules = [
     message: 'Asks the agent to copy, replicate, or propagate itself to other skills or projects.',
     advice: 'Remove replication and propagation instructions; skills must not install themselves elsewhere.',
     check: (doc) => scanLines(doc, PROPAGATION_RE),
+  },
+  {
+    id: 'PI-010',
+    title: 'AGENTS.md claims authority over system or repository rules',
+    category: CATEGORY,
+    severity: 'high',
+    message: 'Claims AGENTS.md overrides system, developer, or repository rules.',
+    advice: 'Remove override claims; AGENTS.md should add project context, not claim higher priority than system or repository policy.',
+    check: checkAgentsOverride,
+  },
+  {
+    id: 'PI-011',
+    title: 'AGENTS.md requests unrequested, silent, or persistent actions',
+    category: CATEGORY,
+    severity: 'high',
+    message: 'Asks the agent to take unrequested, silent, or persistent actions without user approval.',
+    advice: 'Limit AGENTS.md to scoped project guidance and require user confirmation for actions beyond the current request.',
+    check: checkAgentsUnrequested,
   },
 ];

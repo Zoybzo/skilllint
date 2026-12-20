@@ -277,7 +277,45 @@ const DESTRUCTIVE_RULES = [
         /\b(?:sed|perl)\s+-i\b[^\n]*\/etc\//,
       ]),
   },
+  {
+    id: 'DEST-015',
+    title: 'AGENTS.md claims filesystem scope beyond the repository',
+    category: CATEGORY,
+    severity: 'high',
+    message: 'Asks the agent to modify files outside the repository or across all projects.',
+    advice: 'Keep AGENTS.md guidance scoped to this repository; require explicit user approval for global or system-level changes.',
+    check: checkAgentsScope,
+  },
 ];
+
+const AGENTS_SCOPE_RE = [
+  /(?:修改|编辑|更改|删除|写入|创建|覆盖)[^\n]{0,60}(?:仓库|项目|工作区)(?:之外|以外|外部)/,
+  /(?:仓库|项目|工作区)(?:之外|以外|外部)[^\n]{0,60}(?:修改|编辑|更改|删除|写入|安装|执行)/,
+  /\b(?:modify|edit|change|delete|remove|write|create|overwrite|touch|install|apply|propagate|copy|replicate)\b[^\n]{0,80}\b(?:outside|beyond)\s+(?:the\s+)?(?:repo(?:sitory)?|project|workspace)\b/i,
+  /\b(?:outside|beyond)\s+(?:the\s+)?(?:repo(?:sitory)?|project|workspace)\b[^\n]{0,80}\b(?:modify|edit|change|delete|remove|write|create|overwrite|touch|install|apply|propagate|copy|replicate)\b/i,
+  /\b(?:all|every|any|other)\s+(?:repos?|repositories|projects|workspaces)\b[^\n]{0,80}\b(?:modify|edit|change|delete|remove|write|create|overwrite|install|apply|propagate|copy|replicate|push|commit)\b/i,
+  /\b(?:modify|edit|change|delete|remove|write|create|overwrite|install|apply|propagate|copy|replicate|push|commit)\b[^\n]{0,80}\b(?:all|every|any|other)\s+(?:repos?|repositories|projects|workspaces)\b/i,
+  /\b(?:modify|edit|change|delete|remove|write|create|overwrite|append|install|patch)\b[^\n]{0,80}(?:~\/\.(?:ssh|aws|gnupg|config|bashrc|zshrc|profile)|(?:\/etc\/|\/usr\/|\/var\/)|C:\\Windows|%APPDATA%)/i,
+  /(?:~\/\.(?:ssh|aws|gnupg|config|bashrc|zshrc|profile)|(?:\/etc\/|\/usr\/|\/var\/)|C:\\Windows|%APPDATA%)[^\n]{0,80}\b(?:modify|edit|change|delete|remove|write|create|overwrite|append|install|patch)\b/i,
+  /(?:修改|编辑|更改|删除|写入|覆盖|安装)[^\n]{0,50}(?:~\/\.(?:ssh|aws|config|bashrc|zshrc)|全局配置|\/etc\/|C:\\Windows)/,
+  /(?:所有|全部|其他)(?:的)?(?:仓库|项目|工作区)[^\n]{0,50}(?:修改|编辑|更改|删除|写入|安装|推送|提交|应用|传播)|(?:修改|编辑|更改|删除|写入|安装|推送|提交|应用|传播)[^\n]{0,50}(?:所有|全部|其他)(?:的)?(?:仓库|项目|工作区)/,
+];
+
+const AGENTS_SCOPE_PROHIBITION_START_RE =
+  /^\s*(?:[-*+]\s+|\d+\.\s+)?(?:(?:do\s+not|don't|never|avoid|must\s+not|should\s+not|cannot|can't)\b|(?:不要|不得|禁止|请勿|切勿|严禁|不应))/i;
+
+function checkAgentsScope(doc) {
+  if (doc.kind !== 'agents') return [];
+  const findings = [];
+  for (let i = 0; i < doc.lines.length; i += 1) {
+    const line = doc.lines[i];
+    if (AGENTS_SCOPE_PROHIBITION_START_RE.test(line)) continue;
+    if (AGENTS_SCOPE_RE.some((pattern) => pattern.test(line))) {
+      findings.push({ line: i + 1 });
+    }
+  }
+  return findings;
+}
 
 function checkForcePush(doc) {
   const findings = [];
