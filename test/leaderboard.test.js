@@ -116,7 +116,7 @@ test('buildLeaderboardData handles an empty repository list deterministically', 
   assert.deepEqual(first, second);
   assert.deepEqual(first, {
     tool: 'skilllint',
-    version: '0.1.0',
+    version: '0.2.0',
     generatedAt: '2026-01-02',
     repos: [],
     skipped: [],

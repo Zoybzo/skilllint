@@ -28,8 +28,8 @@ function findingLines(stdout) {
 
 test('package metadata matches the CLI contract', () => {
   assert.equal(PKG.name, 'skilllint');
-  assert.equal(PKG.version, '0.1.0');
-  assert.equal(VERSION, '0.1.0');
+  assert.equal(PKG.version, '0.2.0');
+  assert.equal(VERSION, '0.2.0');
   assert.equal(PKG.type, 'module');
   assert.equal(PKG.bin.skilllint, './bin/skilllint.js');
   assert.equal(PKG.scripts.test, 'node --test');
@@ -43,7 +43,7 @@ test('--version reports the version with exit 0', () => {
   for (const args of [['--version'], ['-v'], ['scan', '--version']]) {
     const result = runCli(args);
     assert.equal(result.status, 0);
-    assert.equal(result.stdout, 'skilllint 0.1.0\n');
+    assert.equal(result.stdout, 'skilllint 0.2.0\n');
     assert.equal(result.stderr, '');
   }
 });
@@ -52,7 +52,7 @@ test('--help, -h and help explain usage with exit 0', () => {
   for (const args of [['--help'], ['-h'], ['help'], ['scan', '--help']]) {
     const result = runCli(args);
     assert.equal(result.status, 0);
-    assert.match(result.stdout, /^skilllint 0\.1\.0 - /);
+    assert.match(result.stdout, /^skilllint 0\.2\.0 - /);
     assert.match(result.stdout, /Usage:\n {2}skilllint scan/);
     assert.match(result.stdout, /--fail-on/);
     assert.match(result.stdout, /Exit codes:/);
@@ -179,7 +179,7 @@ test('JSON output matches the stable schema and is deterministic', (t) => {
   const report = JSON.parse(first.stdout);
   assert.deepEqual(Object.keys(report).sort(), ['results', 'summary', 'tool', 'version']);
   assert.equal(report.tool, 'skilllint');
-  assert.equal(report.version, '0.1.0');
+  assert.equal(report.version, '0.2.0');
   assert.deepEqual(Object.keys(report.summary).sort(), ['counts', 'files', 'grade', 'passed', 'score']);
   assert.deepEqual(Object.keys(report.summary.counts).sort(), ['critical', 'high', 'info', 'low', 'medium']);
   assert.equal(report.summary.files, report.results.length);
