@@ -27,7 +27,7 @@ function findingLines(stdout) {
 }
 
 test('package metadata matches the CLI contract', () => {
-  assert.equal(PKG.name, 'skilllint');
+  assert.equal(PKG.name, '@zoybzo/skilllint');
   assert.equal(PKG.version, '0.2.0');
   assert.equal(VERSION, '0.2.0');
   assert.equal(PKG.type, 'module');

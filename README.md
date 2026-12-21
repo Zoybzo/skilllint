@@ -51,9 +51,13 @@ sandbox or a proof of safety; see [Limitations](#limitations).
 ## Install and quick start
 
 ```sh
-# Run straight from GitHub (no install, works today):
-npx github:Zoybzo/skilllint scan .
-npx github:Zoybzo/skilllint scan examples/risky-skills --json
+# Run from npm (no install):
+npx @zoybzo/skilllint scan .
+npx @zoybzo/skilllint scan examples/risky-skills --json
+
+# Or install the CLI globally (the binary is still named skilllint):
+npm i -g @zoybzo/skilllint
+skilllint scan .
 
 # From a checkout of this repository:
 node bin/skilllint.js scan .
@@ -63,8 +67,9 @@ node bin/skilllint.js scan examples/mcp-risky --json
 node bin/skilllint.js scan examples/mcp-clean
 ```
 
-`npm link` or `npm install -g .` also exposes the `skilllint` binary from a
-checkout.
+The npm package is `@zoybzo/skilllint`; the project and the installed binary
+are still named `skilllint`. `npm link` or `npm install -g .` also exposes the
+`skilllint` binary from a checkout.
 
 ## Use as an Agent Skill
 
@@ -82,7 +87,7 @@ npx skills add 'Zoybzo/skilllint#Zoybzo/skilllint-studio'
 
 The skills CLI can install non-interactively into the current project with
 `-p -a claude-code -s skilllint --copy -y`. The skill points the agent at
-`npx github:Zoybzo/skilllint scan <path>` and documents the JSON output,
+`npx @zoybzo/skilllint scan <path>` and documents the JSON output,
 scoring, common rule IDs, inline suppressions, the GitHub Action, and
 limitations. A typical prompt is: "Use skilllint to audit `skills/` and fix
 any high-severity findings."
@@ -567,8 +572,8 @@ npm run leaderboard
   verdict that the server is malicious.
 - Leaderboard scans rely on the repository's default branch and GitHub API
   rate limits; skipped entries are recorded in `data.json`.
-- `npx github:Zoybzo/skilllint` works right away; bare `npx skilllint` requires
-  the package to be published to npm first.
+- The CLI is published to npm as `@zoybzo/skilllint`; run it with
+  `npx @zoybzo/skilllint` or install it with `npm i -g @zoybzo/skilllint`.
 - The leaderboard is published at <https://zoybzo.github.io/skilllint/> via
   GitHub Actions Pages deployment; in a fork, enable Pages with "GitHub
   Actions" as the source and run the workflow once.
@@ -580,7 +585,7 @@ npm run leaderboard
 - Optional SARIF output for GitHub code scanning and richer Action annotations.
 - Multi-file skill analysis (scripts referenced by a skill, not just Markdown).
 - Scheduled leaderboard refresh workflow and trend history.
-- Publish to npm and cut tagged releases.
+- Cut tagged releases and automate npm publishing.
 
 ## License
 

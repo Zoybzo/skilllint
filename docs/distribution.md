@@ -1,6 +1,6 @@
 # Distribution and marketplace status
 
-Status as of 2026-12-19 for the skilllint Agent Skill
+Status as of 2026-12-21 for the skilllint Agent Skill
 ([`skills/skilllint/SKILL.md`](../skills/skilllint/SKILL.md)).
 
 Repository: <https://github.com/Zoybzo/skilllint> ·
@@ -15,6 +15,7 @@ about listing/distribution, not about the scanner implementation.
 
 | Platform | Status | How / command | Listing URL | Blocker | Owner action |
 | --- | --- | --- | --- | --- | --- |
+| **npm** | **Published** | `npm publish --access public` from `main`; verify with `npm view @zoybzo/skilllint version` | <https://www.npmjs.com/package/@zoybzo/skilllint> | None | Install with `npx @zoybzo/skilllint` or `npm i -g @zoybzo/skilllint`; the CLI binary remains `skilllint` |
 | **skills.sh** (Vercel) | **Install validated on branch; index trigger partially done** | `npx skills add 'Zoybzo/skilllint#Zoybzo/skilllint-studio' --list` found exactly 1 skill (`skilllint`); project-scoped install in `/tmp` copied it to `./.claude/skills/skilllint` with telemetry left enabled | <https://skills.sh/zoybzo/skilllint> (auto-created when indexed) · badge <https://skills.sh/b/Zoybzo/skilllint> | No form or account exists; indexing follows anonymous install telemetry for the **default branch**. `main` does not contain `skills/skilllint` yet (a `--list` against `main` falls back to the 5 example skills in `examples/`) | Merge the branch into `main`, then run `npx skills add Zoybzo/skilllint` once from a project directory with telemetry enabled, and wait for skills.sh to index (can take days) |
 | **ClawHub** | **Dry-run validated; publish pending login** | `npx clawhub skill publish ./skills/skilllint ... --dry-run --json` returned `{"ok":true,"status":"would-publish","slug":"skilllint","version":"1.0.0","fileCount":2,...}`; `npx clawhub whoami` returned `Not logged in` | <https://clawhub.ai> (slug `skilllint`) | Publish requires an authenticated ClawHub account (`clawhub login`); no login was attempted | Run `npx clawhub login` in your own terminal (browser flow), then the publish command below without `--dry-run` |
 | **Tencent SkillHub** (腾讯) | **Not attempted — needs owner login + real-name** | Web upload at <https://skillhub.tencent.com/dashboard/publish?from=home> or official CLI; see requirements below | <https://skillhub.tencent.com/> | Phone registration + Tencent Cloud real-name/face verification; review includes content compliance, Keen Lab vulnerability scan, and Yunding AI model safety | Owner registers, completes real-name verification, obtains a SkillHub API key from `/dashboard/keys`, runs login/publish locally, and tracks `pending_review` |
@@ -28,6 +29,25 @@ publish was performed by the worker. Only public unauthenticated reads,
 `npx` package downloads, one **project-scoped** install under `/tmp`, and
 ClawHub's offline `--dry-run` were run. No global skill directories were
 modified.
+
+## npm
+
+The CLI is published as the scoped npm package `@zoybzo/skilllint` (the bare
+name `skilllint` was rejected by the registry as too similar to an existing
+package). The project and the installed CLI binary are still named
+`skilllint`; only the npm package name carries the `@zoybzo` scope.
+
+```sh
+npx @zoybzo/skilllint scan .
+npm i -g @zoybzo/skilllint
+npm view @zoybzo/skilllint version dist-tags
+```
+
+Publish a new version from the repository root with:
+
+```sh
+npm publish --access public
+```
 
 ## skills.sh (Vercel)
 

@@ -32,8 +32,8 @@ sensitive work.
 ## Requirements
 
 - Node.js 20 or newer.
-- Network access only when fetching the CLI with `npx github:Zoybzo/skilllint`;
-  scanning itself is offline.
+- Network access only when fetching the CLI with `npx @zoybzo/skilllint` or
+  installing it with `npm i -g @zoybzo/skilllint`; scanning itself is offline.
 
 ## Usage
 
@@ -41,13 +41,13 @@ Run the scanner against one skill directory, a repository, or a single file:
 
 ```sh
 # Scan the current directory for SKILL.md and AGENTS.md files
-npx github:Zoybzo/skilllint scan .
+npx @zoybzo/skilllint scan .
 
 # Audit one skill and get machine-readable output
-npx github:Zoybzo/skilllint scan path/to/my-skill --json
+npx @zoybzo/skilllint scan path/to/my-skill --json
 
 # Enforce a score threshold and fail on medium-or-worse findings
-npx github:Zoybzo/skilllint scan skills --min-score 85 --fail-on medium
+npx @zoybzo/skilllint scan skills --min-score 85 --fail-on medium
 
 # When working from a checkout of this repository
 node bin/skilllint.js scan skills/skilllint
