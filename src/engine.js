@@ -20,11 +20,32 @@ export function toPosixPath(value) {
   return value.split(path.sep).join('/');
 }
 
+export const SCRIPT_EXTENSIONS = new Set([
+  '.ps1',
+  '.psm1',
+  '.sh',
+  '.bash',
+  '.zsh',
+  '.bat',
+  '.cmd',
+  '.js',
+  '.mjs',
+  '.cjs',
+  '.py',
+  '.vbs',
+  '.hta',
+]);
+
+export function isScriptPath(filePath) {
+  return SCRIPT_EXTENSIONS.has(path.extname(String(filePath)).toLowerCase());
+}
+
 export function detectKind(filePath) {
   if (isMcpConfigPath(filePath)) return 'mcp';
   const base = path.basename(filePath);
   if (base === 'SKILL.md') return 'skill';
   if (base === 'AGENTS.md') return 'agents';
+  if (isScriptPath(filePath)) return 'script';
   return 'other';
 }
 
@@ -86,16 +107,24 @@ export function lintContent(rawContent, options = {}) {
     mcp: kind === 'mcp' ? parseMcpConfig(content) : null,
   };
 
-  const ignoreState = parseIgnoreDirectives(content, { json: kind === 'mcp' });
+  const ignoreState = parseIgnoreDirectives(content, {
+    json: kind === 'mcp',
+    lineComments: kind === 'script',
+  });
   const ignoreRules = normalizeIgnoreSet(options.ignoreRules);
   const findings = [];
   const seen = new Set();
 
   for (const rule of rules) {
     if (ignoreRules.has(rule.id)) continue;
-    // MCP configuration files only run MCP rules, and MCP rules only run on
-    // MCP configuration files. Other document kinds keep the legacy rules.
-    if (kind === 'mcp' ? rule.category !== 'mcp' : rule.category === 'mcp') continue;
+    // script files only run rules explicitly enabled for static script IOC
+    // checks. MCP configuration files only run MCP rules, and MCP rules only
+    // run on MCP configuration files. Other kinds keep the legacy rules.
+    if (kind === 'script') {
+      if (!rule.scriptScan) continue;
+    } else if (kind === 'mcp' ? rule.category !== 'mcp' : rule.category === 'mcp') {
+      continue;
+    }
     const rawFindings = rule.check(doc) || [];
     for (const raw of rawFindings) {
       if (!raw) continue;

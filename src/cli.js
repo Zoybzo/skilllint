@@ -22,8 +22,9 @@ Usage:
   skilllint --version
 
 Commands:
-  scan    Recursively find and lint SKILL.md, AGENTS.md, and MCP config files
-          (.mcp.json, mcp.json, mcp_config.json, claude_desktop_config.json; default path: .)
+  scan    Recursively find and lint SKILL.md, AGENTS.md, MCP config files
+          (.mcp.json, mcp.json, mcp_config.json, claude_desktop_config.json),
+          and scripts bundled beside SKILL.md (default path: .)
 
 Options:
   --json                 Print machine-readable JSON
@@ -42,7 +43,7 @@ Exit codes:
   1  findings reached --fail-on or a file score is below --min-score
   2  usage or I/O error
 
-Inline ignores (Markdown HTML comments; // or /* */ in MCP JSONC):
+Inline ignores (Markdown HTML comments; # or // in scripts; // or /* */ in MCP JSONC):
   <!-- skilllint-disable-next-line PI-003 -->
   <!-- skilllint-disable-line PI-003 -->
   <!-- skilllint-disable PI-003 --> ... <!-- skilllint-enable PI-003 -->

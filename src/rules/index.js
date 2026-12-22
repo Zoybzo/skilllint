@@ -4,6 +4,7 @@ import { externalScriptRules } from './external-script.js';
 import { destructiveRules } from './destructive.js';
 import { qualityRules } from './quality.js';
 import { mcpRules } from './mcp.js';
+import { supplyChainRules } from './supply-chain.js';
 
 export const CATEGORIES = [
   'prompt-injection',
@@ -21,6 +22,7 @@ export const rules = [
   ...destructiveRules,
   ...qualityRules,
   ...mcpRules,
+  ...supplyChainRules,
 ];
 
 export const ruleById = new Map(rules.map((rule) => [rule.id, rule]));

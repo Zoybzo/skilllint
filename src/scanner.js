@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { toPosixPath } from './engine.js';
+import { isScriptPath, toPosixPath } from './engine.js';
 import { MCP_CONFIG_BASENAMES } from './mcp.js';
 
 export const DEFAULT_EXCLUDES = ['node_modules', '.git', 'dist', 'coverage'];
@@ -110,14 +110,17 @@ function candidatePaths(absPath, walkRoot, cwd) {
 
 /**
  * Discover SKILL.md, AGENTS.md, and common MCP configuration files under the
- * given paths. Explicit files are always scanned. Symlinks are followed, with
- * real-path deduplication and cycle protection.
+ * given paths, plus bundled script files inside a scanned skill directory
+ * (siblings/subdirectories of a SKILL.md). Explicit files are always scanned.
+ * Symlinks are followed, with real-path deduplication and cycle protection.
  */
 export function discoverFiles(inputPaths, options = {}) {
   const cwd = path.resolve(options.cwd || process.cwd());
   const compiledExcludes = compileExcludes(options.excludes || []);
   const defaultExcludes = options.defaultExcludes ?? true;
   const candidates = [];
+  const scriptCandidates = [];
+  const skillDirs = new Set();
   const visitedDirs = new Set();
   const seenRealFiles = new Set();
 
@@ -133,6 +136,7 @@ export function discoverFiles(inputPaths, options = {}) {
       }
       return;
     }
+    if (path.basename(absPath) === 'SKILL.md') skillDirs.add(path.dirname(absPath));
     candidates.push({ absPath, displayPath: toPosixPath(displayPath), realPath, explicit: staticExplicit });
   }
 
@@ -182,6 +186,11 @@ export function discoverFiles(inputPaths, options = {}) {
           ? path.relative(cwd, fullPath)
           : path.relative(rootAbs, fullPath);
         addFile(fullPath, display || entry.name, false);
+      } else if (stats.isFile() && isScriptPath(entry.name)) {
+        const display = isInside(cwd, fullPath)
+          ? path.relative(cwd, fullPath)
+          : path.relative(rootAbs, fullPath);
+        scriptCandidates.push({ absPath: fullPath, displayPath: display || entry.name });
       }
     }
   }
@@ -210,6 +219,18 @@ export function discoverFiles(inputPaths, options = {}) {
     } else {
       throw new SkilllintIOError(`Unsupported path type: ${input}`);
     }
+  }
+
+  for (const script of scriptCandidates) {
+    const parent = path.dirname(script.absPath);
+    let bundled = false;
+    for (const skillDir of skillDirs) {
+      if (isInside(skillDir, parent)) {
+        bundled = true;
+        break;
+      }
+    }
+    if (bundled) addFile(script.absPath, script.displayPath, false);
   }
 
   candidates.sort((a, b) => {

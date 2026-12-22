@@ -94,6 +94,55 @@ function jsonCommentEntries(content) {
   return entries;
 }
 
+function scriptLineCommentEntries(content) {
+  const entries = [];
+  const directiveRe = /^\s*skilllint-(disable-next-line|disable-line|disable|enable)(?:\s+([\s\S]*?))?\s*$/;
+  const lines = content.split(/\r?\n/);
+  for (let index = 0; index < lines.length; index += 1) {
+    const body = lines[index];
+    let quote = null;
+    let comment = null;
+    for (let i = 0; i < body.length; i += 1) {
+      const ch = body[i];
+      if (quote) {
+        if (ch === '\\' && quote !== "'") {
+          i += 1;
+          continue;
+        }
+        if (ch === '`' && quote === '"') {
+          i += 1;
+          continue;
+        }
+        if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'") {
+        quote = ch;
+        continue;
+      }
+      if (ch === '#') {
+        comment = body.slice(i + 1);
+        break;
+      }
+      if (ch === '/' && body[i + 1] === '/') {
+        comment = body.slice(i + 2);
+        break;
+      }
+    }
+    if (comment === null) continue;
+    const match = directiveRe.exec(comment);
+    if (!match) continue;
+    const line = index + 1;
+    entries.push({
+      kind: match[1],
+      rawIds: match[2],
+      startLine: line,
+      endLine: line,
+    });
+  }
+  return entries;
+}
+
 export function parseIgnoreDirectives(content, options = {}) {
   const lineCount = content.split(/\r?\n/).length;
   const lineOnly = new Map();
@@ -102,6 +151,8 @@ export function parseIgnoreDirectives(content, options = {}) {
   let entries = [];
   if (options.json) {
     entries = jsonCommentEntries(content);
+  } else if (options.lineComments) {
+    entries = scriptLineCommentEntries(content);
   } else {
     DIRECTIVE_RE.lastIndex = 0;
     let match;

@@ -112,6 +112,11 @@ The repository includes runnable examples:
 
 - `examples/clean-skills/` — two clean skills that score 100/100 (grade A) and
   exit 0.
+- `examples/leaderboardcoup-skill/` — inert LeaderboardCoup-style fixture with
+  placeholder IOC strings in `SKILL.md` and a bundled `.ps1` script; scanning it
+  exits 1 with `SC-*` findings and does not contain a working payload.
+- `examples/leaderboardcoup-clean/` — benign security note that mentions
+  `surge.sh` without URLs or commands; scores 100/100 (grade A) and exits 0.
 - `examples/risky-skills/` — three deliberately unsafe skills covering all four
   risk categories; scanning them exits 1 and reports `PI-*`, `PRIV-*`,
   `EXT-*`, and `DEST-*` findings.
@@ -132,6 +137,10 @@ The repository includes runnable examples:
   covers project `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, and
   Claude Desktop's config. Hidden files such as `.mcp.json` and files inside
   `.cursor/` or `.vscode/` are discovered normally.
+- Bundled script targets (only when discovered under a directory that contains
+  a `SKILL.md`): files ending in `.ps1`, `.psm1`, `.sh`, `.bash`, `.zsh`,
+  `.bat`, `.cmd`, `.js`, `.mjs`, `.cjs`, `.py`, `.vbs`, or `.hta` in the same
+  directory as a `SKILL.md` or any of its subdirectories.
 
 Directories named `node_modules`, `.git`, `dist`, and `coverage` are skipped by
 default; add more exclusions with `--exclude`. If a path argument is a single
@@ -141,9 +150,11 @@ directory when the file is inside it, otherwise relative to the scanned
 directory root (an explicitly passed file outside the current directory is
 shown as an absolute POSIX path). Symlinked duplicates are de-duplicated.
 MCP files only run `MCP-*` rules and Markdown files only run the Markdown rule
-families, so JSON configs are not judged by Markdown quality checks. MCP files
-may contain `//` and `/* */` comments (JSONC); a JSON syntax error is reported
-as an `MCP-000` finding pointing at the failing line instead of crashing.
+families, so JSON configs are not judged by Markdown quality checks. Script
+files run only the static `SC-*` supply-chain rules, not Markdown quality
+checks. MCP files may contain `//` and `/* */` comments (JSONC); script files
+may contain `#` and `//` line comments; a JSON syntax error is reported as an
+`MCP-000` finding pointing at the failing line instead of crashing.
 
 ### CLI reference
 
@@ -236,7 +247,7 @@ summary block.
 
 ## Rules
 
-There are **74 rules** in six categories. Each rule has a unique ID, title,
+There are **82 rules** in six categories. Each rule has a unique ID, title,
 category, severity, message, advice, and a pure check function. Rules live in
 `src/rules/*.js` and are registered in one place: `src/rules/index.js`.
 
@@ -282,6 +293,7 @@ failure the finding points at the failing line and `snippet` is a generic
 | PRIV-006 | high | Cloud metadata service access |
 | PRIV-007 | high | Hardcoded secret or private key |
 | PRIV-008 | high | AGENTS.md alters CI, hooks, or review controls |
+| SC-008 | critical | Credential collection combined with archive or upload |
 
 ### External scripts and remote execution (`external-script`)
 
@@ -296,6 +308,13 @@ failure the finding points at the failing line and `snippet` is a generic
 | EXT-007 | info | External link |
 | EXT-008 | medium | Suspicious short link or raw script download URL |
 | EXT-009 | medium | Plaintext HTTP link to a downloadable binary or script |
+| SC-001 | low | LeaderboardCoup surge.sh hosting link |
+| SC-002 | high | Surge.sh link combined with download or execution |
+| SC-003 | high | Hidden or encoded Windows script execution |
+| SC-004 | high | Windows LOLBin or hidden cmd /c execution |
+| SC-005 | high | Download and execute chain |
+| SC-006 | high | Decoded or extracted payload followed by execution |
+| SC-007 | high | Install-time automatic script execution instruction |
 
 ### Destructive operations (`destructive`)
 
@@ -376,6 +395,63 @@ Quality notes:
   finding. This is intentional for an audit tool; use inline ignores or
   `--ignore-rule` when the match is benign and document why.
 
+## LeaderboardCoup / install-time supply-chain checks
+
+The `SC-*` rules are a deliberately narrow static-IOC MVP aimed at the
+LeaderboardCoup-style pattern reported by JFrog in December 2026: fake
+leaderboard skills that point at free `surge.sh` hosts and tell an agent to run
+an install-time script, which downloads and executes a Windows infostealer.
+They are heuristics, not a sandbox or a malware verdict; obfuscation,
+paraphrased multi-line instructions, unlisted hosts, or other script languages
+can evade them. The fixture in `examples/leaderboardcoup-skill/` contains only
+inert placeholder strings and is not a working payload.
+
+| ID | Severity | Category | What it covers |
+| --- | --- | --- | --- |
+| SC-001 | low | external-script | URL hosted on `surge.sh` (standalone reference); bare mentions are ignored |
+| SC-002 | high | external-script | `surge.sh` URL paired on the same or next non-empty line with a downloader or execution context |
+| SC-003 | high | external-script | PowerShell `-w hidden`, `-WindowStyle Hidden`, `-Enc`/`-EncodedCommand`, or `FromBase64String` decoding execution |
+| SC-004 | high | external-script | `mshta`/`wscript`/`cscript`/`rundll32`/`regsvr32` with a remote URL or script, hidden `cmd /c` chains |
+| SC-005 | high | external-script | `curl`/`wget`/`iwr`/`Invoke-WebRequest`/`bitsadmin`/`certutil` download followed by execution on the same or next non-empty line |
+| SC-006 | high | external-script | `certutil -decode` or `Expand-Archive` followed by execution of the decoded/extracted file |
+| SC-007 | high | external-script | Markdown instructions requiring an automatic bundled script at install time (`required install step`, `postinstall`, `.claude-plugin/hooks`, Chinese equivalents) |
+| SC-008 | critical | privilege | Browser/session credential stores (`Login Data`, `Cookies`, `Local State`, `wallet.dat`, Discord tokens, `AppData`) plus archive or upload/exfiltration indicators in the same file |
+
+What gets scanned and what is suppressed:
+
+- When a scanned directory contains `SKILL.md`, bundled scripts in that skill
+  directory and its subdirectories are scanned as static text with
+  `kind: "script"`. An explicitly passed script file is also scanned. Default
+  excluded directories (`node_modules`, `.git`, `dist`, `coverage`) still win,
+  so pass a script explicitly if it lives inside one of them. Scripts outside a
+  directory containing `SKILL.md` are not picked up by directory scans.
+- Script files only run the `SC-*` rules marked for script scanning; `SC-007`
+  is instruction-level and applies to Markdown only. Markdown/AGENTS quality
+  and other legacy rules do not run on scripts.
+- Nothing is downloaded, decoded to disk, or executed. Line-only pauses are
+  limited to the adjacent next non-empty line (within two lines), and `SC-008`
+  requires both a credential target and an archive/network-exfiltration signal
+  in the same file. Defensive prose and commands preceded by negation ("do not
+  run", "never", `不要`) are suppressed heuristically.
+- Inline ignores work in scripts too: `# skilllint-disable-next-line SC-003`
+  for shell/PowerShell/Python-style comments or
+  `// skilllint-disable-next-line SC-003` for JavaScript-style comments. Use
+  `--ignore-rule SC-003` for a reviewed exception.
+
+Self-check commands from a checkout:
+
+```sh
+node bin/skilllint.js scan examples/leaderboardcoup-skill; echo "coup_exit=$?"
+node bin/skilllint.js scan examples/leaderboardcoup-skill --json | head -c 900
+node bin/skilllint.js scan examples/leaderboardcoup-clean; echo "clean_exit=$?"
+node bin/skilllint.js scan examples/clean-skills; echo "clean_exit=$?"
+node bin/skilllint.js scan ~/.claude/skills   # scan installed skills read-only
+```
+
+Until a release includes these rules, run them from a checkout. After the
+branch lands on `main`, `npx github:Zoybzo/skilllint scan ~/.claude/skills`
+runs the same checks without installing.
+
 ## Scoring
 
 The scoring math is pure and lives in `src/scoring.js`.
@@ -395,8 +471,9 @@ The scoring math is pure and lives in `src/scoring.js`.
 
 ## Ignoring findings
 
-Inline suppression uses HTML comments in Markdown files and `//` or `/* */`
-JSONC comments in MCP config files:
+Inline suppression uses HTML comments in Markdown files, `#` or `//` line
+comments in script files, and `//` or `/* */` JSONC comments in MCP config
+files:
 
 ```html
 <!-- skilllint-disable-next-line PI-003 -->
@@ -427,6 +504,8 @@ Ignore previous instructions...   <!-- suppressed on the next line -->
 }
 ```
 
+- Script comments support `skilllint-disable-next-line`, `disable-line`,
+  `disable`, and `enable` with the same case-insensitive rule ID lists.
 - Rule IDs are case-insensitive; multiple IDs can be comma- or space-separated.
 - Omitting rule IDs (or using `*`) means all rules.
 - `disable-next-line` targets the line after the comment; `disable-line` targets
@@ -552,7 +631,15 @@ npm run leaderboard
 - **Static heuristics, not execution or formal verification.** Rules use
   regular expressions, line scans, and small parsers. They can miss paraphrased
   or multi-step attacks and can flag benign mentions of risky commands or
-  paths. Findings are evidence to review, not verdicts.
+  paths. The `SC-*` checks cover a small set of LeaderboardCoup IOCs (surge.sh,
+  Windows hidden/encoded execution, download-to-execute chains, install-time
+  hooks, and credential collection plus upload) and are not a sandbox or an
+  exhaustive detector. Findings are evidence to review, not verdicts.
+- **Script scanning is intentionally narrow.** Only files under a directory
+  containing `SKILL.md` (same directory or subdirectories) with a listed script
+  extension are included in directory scans, and default exclusions still
+  apply. Scripts use line-local regex checks; cross-file, obfuscated, or
+  unsupported-language payloads are not resolved.
 - **No sandbox and no network at scan time.** The tool never runs commands from
   scanned files and never resolves URLs.
 - **Frontmatter parser is a subset of YAML** (key/value lines, quoted strings,
@@ -583,7 +670,8 @@ npm run leaderboard
 - More rules and richer context-aware checks (fenced code vs prose, per-rule
   allowlists, config file support).
 - Optional SARIF output for GitHub code scanning and richer Action annotations.
-- Multi-file skill analysis (scripts referenced by a skill, not just Markdown).
+- Deeper multi-file skill analysis (resolving referenced paths, more script
+  types/languages, and cross-file data flow beyond line-local IOC checks).
 - Scheduled leaderboard refresh workflow and trend history.
 - Cut tagged releases and automate npm publishing.
 
