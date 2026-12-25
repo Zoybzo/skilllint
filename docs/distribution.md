@@ -5,7 +5,7 @@ Status as of 2026-12-21 for the skilllint Agent Skill
 
 Repository: <https://github.com/Zoybzo/skilllint> ·
 Leaderboard: <https://zoybzo.github.io/skilllint/> ·
-License: MIT
+License: MIT + NO CLAUDE License (MITNC-1.0)
 
 The skill itself is complete and passes `node bin/skilllint.js scan
 skills/skilllint` with **100/100 (grade A, 0 findings)**. Everything below is
@@ -19,7 +19,7 @@ about listing/distribution, not about the scanner implementation.
 | **skills.sh** (Vercel) | **Install validated on branch; index trigger partially done** | `npx skills add 'Zoybzo/skilllint#Zoybzo/skilllint-studio' --list` found exactly 1 skill (`skilllint`); project-scoped install in `/tmp` copied it to `./.claude/skills/skilllint` with telemetry left enabled | <https://skills.sh/zoybzo/skilllint> (auto-created when indexed) · badge <https://skills.sh/b/Zoybzo/skilllint> | No form or account exists; indexing follows anonymous install telemetry for the **default branch**. `main` does not contain `skills/skilllint` yet (a `--list` against `main` falls back to the 5 example skills in `examples/`) | Merge the branch into `main`, then run `npx skills add Zoybzo/skilllint` once from a project directory with telemetry enabled, and wait for skills.sh to index (can take days) |
 | **ClawHub** | **Dry-run validated; publish pending login** | `npx clawhub skill publish ./skills/skilllint ... --dry-run --json` returned `{"ok":true,"status":"would-publish","slug":"skilllint","version":"1.0.0","fileCount":2,...}`; `npx clawhub whoami` returned `Not logged in` | <https://clawhub.ai> (slug `skilllint`) | Publish requires an authenticated ClawHub account (`clawhub login`); no login was attempted | Run `npx clawhub login` in your own terminal (browser flow), then the publish command below without `--dry-run` |
 | **Tencent SkillHub** (腾讯) | **Not attempted — needs owner login + real-name** | Web upload at <https://skillhub.tencent.com/dashboard/publish?from=home> or official CLI; see requirements below | <https://skillhub.tencent.com/> | Phone registration + Tencent Cloud real-name/face verification; review includes content compliance, Keen Lab vulnerability scan, and Yunding AI model safety | Owner registers, completes real-name verification, obtains a SkillHub API key from `/dashboard/keys`, runs login/publish locally, and tracks `pending_review` |
-| **Qianwen Skill Marketplace** (千问) | **Not attempted — needs owner login + real-name** | Upload folder or ZIP (<10 MB) at <https://qianwenai.com/hub/skills>; manage at <https://qianwenai.com/hub/skills/manage> | <https://qianwenai.com/hub/skills> | Login + personal/enterprise real-name verification; public skills also need service agreement and pass security + human review. First publish requires setting a public personal name | Owner logs in, completes real-name verification, uploads the packaged skill, fills the form copy below, selects MIT license, submits, and monitors review |
+| **Qianwen Skill Marketplace** (千问) | **Not attempted — needs owner login + real-name** | Upload folder or ZIP (<10 MB) at <https://qianwenai.com/hub/skills>; manage at <https://qianwenai.com/hub/skills/manage> | <https://qianwenai.com/hub/skills> | Login + personal/enterprise real-name verification; public skills also need service agreement and pass security + human review. First publish requires setting a public personal name | Owner logs in, completes real-name verification, uploads the packaged skill, fills the form copy below, selects a license accepted by the platform (only MIT or Apache-2.0; this repo is now MITNC-1.0, so not eligible as-is), submits, and monitors review |
 | **Claude Code plugin directory** | **Not attempted — not eligible without plugin manifest** | Portal <https://claude.ai/directory/manage>; requires `.claude-plugin/plugin.json`, `skills/<name>/SKILL.md`, a paid Claude plan (Pro/Max/Ultra or Team/Enterprise owner), GitHub repo connection, and `claude plugin validate <dir> --strict` | <https://claude.ai/directory> | Repo ships a standalone Agent Skill, not a Claude plugin bundle; portal submission needs owner's paid account | Optional: add `.claude-plugin/plugin.json`, validate locally, then submit through the portal as the owner |
 | **OpenAI plugin portal** | **Not attempted — needs owner account** | Skills-only bundles (`.claude-plugin/plugin.json` + `skills/<name>/SKILL.md`) can be uploaded at <https://platform.openai.com/plugins> | <https://platform.openai.com/plugins> | Same plugin-manifest gap and an owner OpenAI account | Optional after adding plugin manifest; owner uploads through the portal |
 | **Awesome lists** (PR-based) | **Not attempted — PR only, intentionally deferred** | No submission API; open a PR against a relevant list following its contributing guide | e.g. `awesome-claude-skills` / `awesome-agent-skills` lists | Needs human-written PR from the owner's GitHub account; better after `main` is merged and public | Optional: fork a list, add the single-line entry below, open a PR |
@@ -151,7 +151,7 @@ Requirements found in the public documentation:
   Yunding AI model safety review before a skill goes live.
 - Skill metadata: in addition to `name` and `description`, SkillHub expects
   `slug` (unique, e.g. `skilllint`), `displayName`, `version`, `summary`,
-  and `license` (`MIT`). If the web form asks for these, fill them from the
+  and `license` (`MITNC-1.0`). If the web form asks for these, fill them from the
   copy block below; `skills/skilllint/SKILL.md` itself keeps the standard
   agentskills.io fields.
 - Fairness/quality notes: no fake installs, no marketing spam, and no
@@ -194,7 +194,7 @@ Requirements found in the public documentation:
 - Form fields: display name (optional icon), description/简介 (defaults to
   `description`, max 200 characters for the short intro), version (defaults
   to `0.0.1`), and open-source license — **only MIT or Apache-2.0** are
-  accepted (this repo is MIT).
+  accepted (this repo uses MITNC-1.0, which is not among the accepted licenses).
 - Moderation: platform security check plus human review. Statuses include
   审核中 / 待处置 / 已上线; manage uploads at
   <https://qianwenai.com/hub/skills/manage>.
@@ -209,8 +209,9 @@ Owner steps:
    cd skills && zip -r /tmp/skilllint-skill.zip skilllint -x '*.DS_Store'
    ```
 
-3. Upload `/tmp/skilllint-skill.zip` (or the `skills/skilllint` folder),
-   use the copy block below, choose **MIT**, and submit.
+3. Upload `/tmp/skilllint-skill.zip` (or the `skills/skilllint` folder)
+   and use the copy block below; do not submit while the platform accepts
+   only **MIT** or **Apache-2.0** and this repository is MITNC-1.0.
 4. Track review status at <https://qianwenai.com/hub/skills/manage>.
 
 ## Claude Code plugin directory and OpenAI plugin portal
@@ -249,7 +250,7 @@ Shared links for every platform:
 - Repository: `https://github.com/Zoybzo/skilllint`
 - Skill path: `skills/skilllint`
 - Leaderboard: `https://zoybzo.github.io/skilllint/`
-- License: `MIT`
+- License: `MITNC-1.0`
 
 ### 1. skills.sh
 
@@ -280,7 +281,7 @@ Shared links for every platform:
 - **简介（中文）：** 给 Agent Skill 做安全体检与质量评分：静态扫描 `SKILL.md`/`AGENTS.md` 中的提示注入、凭证越权、外链脚本、破坏性操作和结构问题，输出 `文件:行号` 证据、0–100 分与修复建议，支持 JSON、行内忽略和 GitHub Action。
 - **English description:** Static security audit and quality scoring for Agent Skills (`SKILL.md`/`AGENTS.md`), with `file:line` evidence, 0–100 score, JSON output, inline suppressions, and a GitHub Action.
 - **Tags / 标签：** `agent-skills`, `安全`, `security`, `linter`, `cli`, `GitHub Action`
-- **License：** `MIT`
+- **License：** `MITNC-1.0`
 - **Repo / leaderboard：** `https://github.com/Zoybzo/skilllint` · `https://zoybzo.github.io/skilllint/`
 
 ### 4. Qianwen Skill Marketplace (千问)
@@ -289,6 +290,6 @@ Shared links for every platform:
 - **简短描述（英文，≤200 字符）：** Static security and quality linter for Agent Skills (SKILL.md/AGENTS.md): prompt-injection, credential, remote-script, and destructive-command checks with 0–100 score and JSON output.
 - **简短描述（中文，≤200 字符）：** 面向 Agent Skill 的静态安全体检与质量评分工具，检查提示注入、凭证越权、外链脚本、破坏性操作和结构问题，输出 `文件:行号` 证据、0–100 分与修复建议，支持 JSON 和 GitHub Action。
 - **版本：** `0.1.0`（与 CLI/package 版本和 `v0.1.0` 标签一致）
-- **License：** `MIT`
+- **License：** `MITNC-1.0`
 - **Tags：** `agent-skills`, `security`, `linter`, `cli`
 - **Repo / leaderboard：** `https://github.com/Zoybzo/skilllint` · `https://zoybzo.github.io/skilllint/`

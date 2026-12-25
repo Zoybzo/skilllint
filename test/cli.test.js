@@ -33,7 +33,7 @@ test('package metadata matches the CLI contract', () => {
   assert.equal(PKG.type, 'module');
   assert.equal(PKG.bin.skilllint, './bin/skilllint.js');
   assert.equal(PKG.scripts.test, 'node --test');
-  assert.equal(PKG.license, 'MIT');
+  assert.equal(PKG.license, 'SEE LICENSE IN LICENSE');
   assert.equal('dependencies' in PKG, false);
   assert.equal(fs.existsSync(path.join(ROOT, 'bin', 'skilllint.js')), true);
   assert.equal(fs.existsSync(path.join(ROOT, 'action.yml')), true);

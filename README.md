@@ -677,4 +677,4 @@ npm run leaderboard
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).

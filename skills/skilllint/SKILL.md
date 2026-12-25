@@ -3,7 +3,7 @@ name: skilllint
 slug: skilllint
 version: 0.1.3
 displayName: skilllint
-license: MIT
+license: MITNC-1.0
 homepage: https://github.com/Zoybzo/skilllint
 summary: "Agent Skill security and quality linter: 50 rules, 0-100 score, line evidence, JSON and CI gate."
 description: Use when the user wants to check, audit, score, or review the safety and quality of Agent Skills (SKILL.md or AGENTS.md files), including prompt-injection, credential, remote-script, destructive-operation, and structure checks. 当用户想检查、审计、打分或修复 Agent Skill 的安全与质量时使用。
